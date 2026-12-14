@@ -1,0 +1,2594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UCC Los Angeles — Structural Wireframe &amp; Functional Blueprint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F7F6F2;
+      --sheet: #FFFFFF;
+      --sheet-soft: #FBFBF8;
+      --ink: #11223A;
+      --ink-2: #334A66;
+      --ink-3: #4B5F79;
+      --line: #CBD4E1;
+      --line-strong: #8FA1B8;
+      --cobalt: #0D47A1;
+      --cobalt-hover: #09357A;
+      --cobalt-tint: #EEF4FC;
+      --cobalt-border: #8CB2E8;
+      --amber: #9A6B16;
+      --amber-text: #6E4A09;
+      --amber-tint: #FDF8EC;
+      --amber-border: #D4B06A;
+      --pass-bg: #ECFDF3;
+      --pass-border: #5EB583;
+      --pass-text: #14532D;
+      --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: #CFE0FA;
+      color: #0B1B30;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .mono {
+      font-family: var(--mono);
+    }
+
+    .svg-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .svg-icon-sm {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .page-wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* 1. BLUEPRINT TITLE BLOCK / HEADER */
+    .bp-header {
+      background: var(--sheet);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 0 rgba(17, 34, 58, 0.08);
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+
+    .bp-header-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: start;
+      padding: 24px 28px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bp-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .bp-doc-code {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--cobalt);
+      background: var(--cobalt-tint);
+      border: 1px solid var(--cobalt-border);
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .bp-doc-meta {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-3);
+    }
+
+    .bp-header h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .bp-intro {
+      margin: 0;
+      max-width: 78ch;
+      color: var(--ink-2);
+      font-size: 0.96rem;
+    }
+
+    .bp-intro strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Language Switcher Block */
+    .lang-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      background: #E6ECF5;
+    }
+
+    .lang-btn.active {
+      background: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .lang-note {
+      font-size: 0.8rem;
+      color: var(--ink-3);
+      text-align: right;
+      max-width: 280px;
+      line-height: 1.4;
+    }
+
+    /* Quick Modal Test Bar */
+    .bp-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      padding: 14px 28px;
+      background: var(--sheet-soft);
+    }
+
+    .bp-bar-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .quick-tests {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-bp {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--cobalt-border);
+      background: var(--sheet);
+      color: var(--cobalt);
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-bp:hover {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .btn-bp-primary {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .btn-bp-primary:hover {
+      background: var(--cobalt-hover);
+      border-color: var(--cobalt-hover);
+    }
+
+    .btn-bp-amber {
+      border-color: var(--amber-border);
+      background: var(--amber-tint);
+      color: var(--amber-text);
+    }
+
+    .btn-bp-amber:hover {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #FFFFFF;
+    }
+
+    /* SECTION HEADINGS */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 16px;
+      margin: 0 0 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.2rem, 1.9vw, 1.48rem);
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sheet-tag {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--cobalt);
+      background: var(--cobalt-tint);
+      border: 1px solid var(--cobalt-border);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-2);
+    }
+
+    /* 2. MAIN WORKSPACE: BLUEPRINT CANVAS + INSPECTOR */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(330px, 0.92fr);
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 44px;
+    }
+
+    /* ARCHITECTURAL DRAFTING GRID ONLY BEHIND BLUEPRINT CANVAS */
+    .blueprint-canvas {
+      position: relative;
+      background-color: #FAF9F5;
+      background-image:
+        linear-gradient(to right, rgba(17, 34, 58, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 34, 58, 0.065) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 20px 20px 24px;
+      min-width: 0;
+    }
+
+    .canvas-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      color: var(--ink-2);
+    }
+
+    .canvas-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .dot-cobalt {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--cobalt);
+    }
+
+    .dot-amber {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      border: 1.5px dashed var(--amber);
+      background: var(--amber-tint);
+    }
+
+    .wireframe-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* INDIVIDUAL SCHEMATIC BLOCK */
+    .wf-zone {
+      position: relative;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 14px 16px 16px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .wf-zone:hover {
+      border-color: var(--cobalt);
+      box-shadow: 0 4px 16px rgba(13, 71, 161, 0.1);
+    }
+
+    .wf-zone.active {
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 2px var(--cobalt), 0 8px 22px rgba(13, 71, 161, 0.14);
+      background: #FFFFFF;
+    }
+
+    .wf-zone-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .wf-zone-id-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .wf-code {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--ink);
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .wf-zone.active .wf-code {
+      background: var(--cobalt);
+    }
+
+    .wf-zone-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .wf-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--cobalt);
+      background: var(--cobalt-tint);
+      border: 1px solid var(--cobalt-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .wf-zone.active .wf-pin {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      border-color: var(--cobalt);
+    }
+
+    /* Wireframe Inner Schematics */
+    .wf-alert-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 9px 12px;
+      border: 1.5px dashed var(--amber);
+      background: var(--amber-tint);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      color: var(--amber-text);
+    }
+
+    .wf-alert-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .wf-ttl-chip {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: #FFFFFF;
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .wf-nav-mock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--sheet-soft);
+    }
+
+    .wf-logo-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .wf-logo-mark {
+      width: 26px;
+      height: 26px;
+      border: 1.5px solid var(--ink);
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      background: #FFFFFF;
+    }
+
+    .wf-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .wf-nav-pill {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      padding: 4px 9px;
+      border-radius: 4px;
+    }
+
+    .wf-nav-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .wf-lang-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--cobalt);
+      background: var(--cobalt-tint);
+      border: 1px solid var(--cobalt-border);
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .wf-donate-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--ink);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    /* Hero Wireframe */
+    .wf-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .wf-hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--sheet-soft);
+    }
+
+    .wf-hero-headline {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .wf-hero-sub {
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+
+    .wf-cta-pair {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .wf-cta-box {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 5px;
+      border: 1.5px solid var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .wf-cta-box.outline {
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+
+    .wf-photo-frame {
+      position: relative;
+      min-height: 132px;
+      border: 1.5px dashed var(--line-strong);
+      border-radius: 6px;
+      background:
+        linear-gradient(to top right, transparent calc(50% - 0.7px), rgba(143, 161, 184, 0.35) calc(50% - 0.7px), rgba(143, 161, 184, 0.35) calc(50% + 0.7px), transparent calc(50% + 0.7px)),
+        linear-gradient(to bottom right, transparent calc(50% - 0.7px), rgba(143, 161, 184, 0.35) calc(50% - 0.7px), rgba(143, 161, 184, 0.35) calc(50% + 0.7px), transparent calc(50% + 0.7px)),
+        #F3F5F8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .wf-photo-pill {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      color: var(--ink);
+      max-width: 96%;
+    }
+
+    .wf-photo-pill strong {
+      display: block;
+      font-size: 0.8rem;
+    }
+
+    /* Events Strip Wireframe */
+    .wf-events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .wf-ev-card {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px;
+      background: var(--sheet-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .wf-ev-date {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--cobalt);
+    }
+
+    .wf-ev-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .wf-ev-meta {
+      font-size: 0.75rem;
+      color: var(--ink-3);
+      line-height: 1.35;
+    }
+
+    .wf-ev-tag {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: auto;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--cobalt-tint);
+      color: var(--cobalt);
+      border: 1px solid var(--cobalt-border);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Compliance / Privacy Guardrail Box */
+    .wf-guardrail {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px dashed var(--amber);
+      border-radius: 6px;
+      background: var(--amber-tint);
+      color: var(--amber-text);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .wf-guardrail-title {
+      font-weight: 700;
+      color: var(--amber-text);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .wf-guardrail .mono {
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    /* Rentals Wireframe */
+    .wf-rent-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .wf-rent-card {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px;
+      background: var(--sheet-soft);
+    }
+
+    .wf-rent-card strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .wf-rent-rate {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--cobalt);
+      margin-bottom: 4px;
+    }
+
+    .wf-rent-desc {
+      font-size: 0.75rem;
+      color: var(--ink-3);
+      line-height: 1.35;
+    }
+
+    .wf-flow-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      border: 1px solid var(--cobalt-border);
+      background: var(--cobalt-tint);
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--cobalt);
+    }
+
+    /* Community Wireframe */
+    .wf-community-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .wf-resident-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .wf-resident-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--sheet-soft);
+      font-size: 0.8rem;
+    }
+
+    .wf-resident-item strong {
+      color: var(--ink);
+    }
+
+    .wf-resident-item span {
+      font-size: 0.75rem;
+      color: var(--ink-3);
+    }
+
+    /* Get Involved + Legal Firewall */
+    .wf-firewall-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 10px;
+      align-items: stretch;
+      margin-bottom: 10px;
+    }
+
+    .wf-entity-box {
+      border-radius: 6px;
+      padding: 10px 11px;
+      font-size: 0.8rem;
+    }
+
+    .wf-entity-box.c3 {
+      border: 1.5px solid var(--cobalt-border);
+      background: var(--cobalt-tint);
+    }
+
+    .wf-entity-box.c4 {
+      border: 1.5px solid var(--amber-border);
+      background: var(--amber-tint);
+    }
+
+    .wf-entity-code {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .wf-entity-box.c3 .wf-entity-code { color: var(--cobalt); }
+    .wf-entity-box.c4 .wf-entity-code { color: var(--amber-text); }
+
+    .wf-firewall-divider {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px 6px;
+      border-left: 1.5px dashed var(--amber);
+      border-right: 1.5px dashed var(--amber);
+      color: var(--amber-text);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-align: center;
+      min-width: 68px;
+    }
+
+    .wf-involved-subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .wf-sub-module {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 9px 11px;
+      background: var(--sheet-soft);
+      font-size: 0.79rem;
+    }
+
+    .wf-sub-module strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .wf-sub-module p {
+      margin: 0;
+      color: var(--ink-3);
+      line-height: 1.38;
+    }
+
+    /* Newsletter & Footer Wireframe */
+    .wf-footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .wf-cc-box {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 12px;
+      background: var(--sheet-soft);
+      font-size: 0.8rem;
+    }
+
+    .wf-input-mock {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .wf-input-field {
+      flex: 1;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 5px 8px;
+      background: #FFFFFF;
+      color: var(--ink-3);
+      font-size: 0.76rem;
+    }
+
+    .wf-input-btn {
+      border-radius: 4px;
+      padding: 5px 10px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    /* INLINE MOBILE INSPECTOR (hidden on desktop, visible under active block on mobile) */
+    .mobile-inspector-slot {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 14px 4px;
+      border-top: 1.5px solid var(--cobalt-border);
+      background: var(--sheet-soft);
+      border-radius: 6px;
+      cursor: default;
+    }
+
+    @media (max-width: 980px) {
+      #desktop-inspector {
+        display: none;
+      }
+      .mobile-inspector-slot.open {
+        display: block;
+      }
+    }
+
+    /* DESKTOP STICKY INSPECTOR PANEL */
+    .inspector-panel {
+      position: sticky;
+      top: 20px;
+      background: var(--sheet);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(17, 34, 58, 0.07);
+      min-width: 0;
+    }
+
+    .inspector-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .inspector-nav-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .inspector-step-btns {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .step-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #FFFFFF;
+      border-radius: 5px;
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--sans);
+    }
+
+    .step-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .zone-pill-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 10px 16px;
+      background: var(--sheet-soft);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .zone-pill {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid var(--line-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      border-radius: 4px;
+      padding: 3px 8px;
+      cursor: pointer;
+    }
+
+    .zone-pill:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+
+    .zone-pill.active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .inspector-body {
+      padding: 18px 20px 22px;
+    }
+
+    .insp-heading-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .insp-code-lg {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      padding: 4px 9px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .insp-heading-row h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .insp-section {
+      margin-bottom: 15px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .insp-section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 16px;
+      padding-bottom: 0;
+    }
+
+    .insp-section h4 {
+      margin: 0 0 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .insp-section p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    .insp-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .metric-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .metric-chip .mono {
+      color: var(--cobalt);
+      font-weight: 600;
+    }
+
+    .insp-guardrail {
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      border-left: 3px solid var(--amber);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: var(--amber-text);
+      margin-bottom: 16px;
+    }
+
+    .insp-guardrail strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .insp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* 3. PLATFORM COMPARISON & PRESIDENT INDEPENDENCE HANDOVER GATE */
+    .handover-section {
+      background: var(--sheet);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 26px 28px 30px;
+      box-shadow: 0 2px 0 rgba(17, 34, 58, 0.08);
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0 28px;
+    }
+
+    .platform-card {
+      border: 1.5px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 16px 18px;
+      background: var(--sheet-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .platform-card.selected-eval {
+      border-color: var(--cobalt);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 2px rgba(13, 71, 161, 0.18);
+    }
+
+    .platform-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .platform-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--cobalt-border);
+      background: var(--cobalt-tint);
+      color: var(--cobalt);
+    }
+
+    .platform-badge.amber {
+      border-color: var(--amber-border);
+      background: var(--amber-tint);
+      color: var(--amber-text);
+    }
+
+    .platform-card h3 {
+      margin: 0;
+      font-size: 1.04rem;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .platform-cost {
+      font-size: 0.85rem;
+      color: var(--ink-2);
+      padding: 6px 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+    }
+
+    .platform-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .platform-caution {
+      margin-top: auto;
+      padding: 9px 10px;
+      border-radius: 6px;
+      border: 1px dashed var(--amber);
+      background: var(--amber-tint);
+      color: var(--amber-text);
+      font-size: 0.81rem;
+      line-height: 1.42;
+    }
+
+    .platform-select-btn {
+      margin-top: 6px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* TIMED HANDOVER GATE CHECKLIST */
+    .gate-box {
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .gate-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 18px;
+      padding: 16px 20px;
+      background: var(--sheet-soft);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gate-header h3 {
+      margin: 0 0 3px;
+      font-size: 1.06rem;
+      color: var(--ink);
+    }
+
+    .gate-header p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-2);
+    }
+
+    .gate-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      border: 1.5px solid var(--amber-border);
+      background: var(--amber-tint);
+      color: var(--amber-text);
+    }
+
+    .gate-status-pill.passed {
+      border-color: var(--pass-border);
+      background: var(--pass-bg);
+      color: var(--pass-text);
+    }
+
+    .gate-progress-track {
+      height: 6px;
+      background: #E5EBF2;
+      width: 100%;
+    }
+
+    .gate-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--amber);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .gate-progress-fill.passed {
+      background: #1B7A43;
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .task-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: start;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    .task-row:last-child {
+      border-bottom: none;
+    }
+
+    .task-row:hover {
+      background: #F6F9FD;
+    }
+
+    .task-row.checked {
+      background: #F4FBF6;
+    }
+
+    .task-checkbox {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-title {
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .task-desc {
+      font-size: 0.84rem;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+
+    .task-timing {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 5px;
+      background: var(--cobalt-tint);
+      border: 1px solid var(--cobalt-border);
+      color: var(--cobalt);
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    .task-row.checked .task-timing {
+      background: var(--pass-bg);
+      border-color: var(--pass-border);
+      color: var(--pass-text);
+    }
+
+    .gate-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 20px;
+      background: var(--sheet-soft);
+      border-top: 1px solid var(--line);
+      font-size: 0.84rem;
+      color: var(--ink-2);
+    }
+
+    /* Footer note */
+    .bp-footnote {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--ink-3);
+    }
+
+    /* RESPONSIVE RULES DOWN TO 320px */
+    @media (max-width: 1040px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .inspector-panel {
+        position: static;
+      }
+      .platform-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page-wrap {
+        padding: 16px 12px 48px;
+      }
+      .bp-header-top {
+        grid-template-columns: 1fr;
+        padding: 18px 16px 16px;
+      }
+      .lang-box {
+        align-items: flex-start;
+      }
+      .lang-note {
+        text-align: left;
+      }
+      .bp-header-bar {
+        padding: 12px 16px;
+      }
+      .blueprint-canvas {
+        padding: 12px 10px 14px;
+      }
+      .wf-hero-grid,
+      .wf-events-grid,
+      .wf-rent-grid,
+      .wf-community-grid,
+      .wf-involved-subgrid,
+      .wf-footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .wf-firewall-wrap {
+        grid-template-columns: 1fr;
+      }
+      .wf-firewall-divider {
+        flex-direction: row;
+        border-left: none;
+        border-right: none;
+        border-top: 1.5px dashed var(--amber);
+        border-bottom: 1.5px dashed var(--amber);
+        padding: 6px;
+      }
+      .handover-section {
+        padding: 18px 14px 20px;
+      }
+      .task-row {
+        grid-template-columns: auto minmax(0, 1fr);
+        padding: 12px 14px;
+      }
+      .task-timing {
+        grid-column: 2;
+        justify-self: start;
+        margin-top: 4px;
+      }
+      .gate-header,
+      .gate-footer {
+        padding: 14px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .wf-zone {
+        padding: 12px;
+      }
+      .btn-bp {
+        font-size: 0.8rem;
+        padding: 7px 10px;
+      }
+      .inspector-body {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrap">
+
+    <!-- 1. BLUEPRINT HEADER -->
+    <header class="bp-header">
+      <div class="bp-header-top">
+        <div>
+          <div class="bp-title-row">
+            <span class="bp-doc-code">SHEET 00 · UCC-BP-2026</span>
+            <span class="bp-doc-meta">4315 MELROSE AVE · LOS ANGELES, CA 90029</span>
+          </div>
+          <h1 id="bp-main-title">UCC Los Angeles — Structural Wireframe &amp; Functional Blueprint</h1>
+          <p class="bp-intro" id="bp-main-intro">
+            <strong>How to use this blueprint:</strong> Confirm the site architecture, visitor journeys, privacy boundaries, and Board operational workflows here first — completely separated from color or styling taste. Click any schematic block <span class="mono">[A]</span>–<span class="mono">[H]</span> to inspect the exact UCC problem it solves and test its live interactive modal, then compare visual directions <strong>Option A</strong>, <strong>Option B</strong>, and <strong>Option C</strong>.
+          </p>
+        </div>
+
+        <div class="lang-box">
+          <div class="lang-switcher" role="group" aria-label="Blueprint preview language">
+            <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="uk" aria-pressed="false">УКР</button>
+            <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+          </div>
+          <div class="lang-note" id="lang-preview-note">
+            Live trilingual check: switching language keeps visitors on the exact same page and updates modals &amp; Cyrillic typography (Ґ, Є, І, Ї).
+          </div>
+        </div>
+      </div>
+
+      <div class="bp-header-bar">
+        <span class="bp-bar-label">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Test live functional flows:
+        </span>
+        <div class="quick-tests">
+          <button type="button" class="btn-bp btn-bp-primary" id="btn-test-event">
+            <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            Test Event + Parking Modal
+          </button>
+          <button type="button" class="btn-bp" id="btn-test-rental">
+            <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M9 21v-6h6v6"></path></svg>
+            Test Rental Inquiry
+          </button>
+          <button type="button" class="btn-bp btn-bp-amber" id="btn-test-donate">
+            <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Test Dual-Entity Donate
+          </button>
+          <button type="button" class="btn-bp" id="btn-test-membership">
+            <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+            Test Membership
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. ANNOTATED INTERACTIVE HOMEPAGE WIREFRAME SCHEMATIC -->
+    <section aria-labelledby="schematic-heading">
+      <div class="section-head">
+        <h2 id="schematic-heading">
+          <span class="sheet-tag">SHEET 01</span>
+          Annotated Homepage Wireframe Schematic
+        </h2>
+        <p class="section-sub">Click any zone <span class="mono">[A]</span>–<span class="mono">[H]</span> or privacy callout to inspect behavior, metrics, and live demos.</p>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- LEFT: ARCHITECTURAL GRID BLUEPRINT CANVAS -->
+        <div class="blueprint-canvas" aria-label="Homepage wireframe canvas">
+          <div class="canvas-toolbar">
+            <span class="mono">CANVAS: HOMEPAGE READING ORDER · 12-COL · GRID 24PX</span>
+            <div class="canvas-legend">
+              <span class="legend-item"><span class="dot-cobalt" aria-hidden="true"></span> Interactive zone / annotation</span>
+              <span class="legend-item"><span class="dot-amber" aria-hidden="true"></span> Privacy / IRS compliance guardrail</span>
+            </div>
+          </div>
+
+          <div class="wireframe-stack" id="wireframe-stack">
+
+            <!-- ZONE [A]: Optional Expiring Alert Bar -->
+            <div class="wf-zone" data-zone="A" role="button" tabindex="0" aria-pressed="false">
+              <div class="wf-zone-head">
+                <div class="wf-zone-id-group">
+                  <span class="wf-code">[A]</span>
+                  <span class="wf-zone-title">Optional Expiring Alert Bar</span>
+                </div>
+                <span class="wf-pin">
+                  <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  Auto-Expires
+                </span>
+              </div>
+              <div class="wf-alert-bar">
+                <div class="wf-alert-left">
+                  <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                  <span id="wf-alert-copy">Civic Action / Emergency Slot: Last-minute venue or weather move, or active February 2027 Resilience petition.</span>
+                </div>
+                <span class="wf-ttl-chip">TTL: AUTO-OFF 2027-02-28</span>
+              </div>
+              <div class="mobile-inspector-slot" data-mobile-slot="A"></div>
+            </div>
+
+            <!-- ZONE [B]: Top Navigation -->
+            <div class="wf-zone" data-zone="B" role="button" tabindex="0" aria-pressed="false">
+              <div class="wf-zone-head">
+                <div class="wf-zone-id-group">
+                  <span class="wf-code">[B]</span>
+                  <span class="wf-zone-title">Top Navigation &amp; Persistent Language Bar</span>
+                </div>
+                <span class="wf-pin">
+                  <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                  Same-Page Switch
+                </span>
+              </div>
+              <div class="wf-nav-mock">
+                <div class="wf-logo-box">
+                  <span class="wf-logo-mark">UCC</span>
+                  <span id="wf-nav-brand">Ukrainian Culture Center · 1944</span>
+                </div>
+                <div class="wf-nav-links" id="wf-nav-hubs">
+                  <span class="wf-nav-pill">Events</span>
+                  <span class="wf-nav-pill">Visit &amp; Rent</span>
+                  <span class="wf-nav-pill">Community</span>
+                  <span class="wf-nav-pill">Get Involved</span>
+                  <span class="wf-nav-pill">About</span>
+                </div>
+                <div class="wf-nav-right">
+                  <span class="wf-lang-chip">EN | УКР | ES</span>
+                  <span class="wf-donate-chip" id="wf-nav-donate">Donate</span>
+                </div>
+              </div>
+              <div class="mobile-inspector-slot" data-mobile-slot="B"></div>
+            </div>
+
+            <!-- ZONE [C]: Hero Zone -->
+            <div class="wf-zone" data-zone="C" role="button" tabindex="0" aria-pressed="false">
+              <div class="wf-zone-head">
+                <div class="wf-zone-id-group">
+                  <span class="wf-code">[C]</span>
+                  <span class="wf-zone-title">Hero Zone — Daylight Photo &amp; Dual Intent CTAs</span>
+                </div>
+                <span class="wf-pin">
+                  <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                  Replaces 23 MB Video
+                </span>
+              </div>
+              <div class="wf-hero-grid">
+                <div class="wf-hero-copy">
+                  <div class="wf-hero-headline" id="wf-hero-title">Los Angeles’s Historic Home for Ukrainian Culture Since 1944</div>
+                  <div class="wf-hero-sub" id="wf-hero-sub">Concerts, cinema, civic life, and a landmark 1924 East Hollywood hall welcoming the Ukrainian diaspora, newcomers, and all of Los Angeles.</div>
+                  <div class="wf-cta-pair">
+                    <span class="wf-cta-box" id="wf-hero-cta1">See upcoming events</span>
+                    <span class="wf-cta-box outline" id="wf-hero-cta2">Rent our space</span>
+                  </div>
+                </div>
+                <div class="wf-photo-frame">
+                  <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                  <div class="wf-photo-pill">
+                    <strong>Daylight Community Gathering Photo</strong>
+                    Optimized static WebP (<span class="mono">~180 KB</span>) replacing legacy <span class="mono">23 MB / 6s</span> looping hero video
+                  </div>
+                </div>
+              </div>
+              <div class="mobile-inspector-slot" data-mobile-slot="C"></div>
+            </div>
+
+            <!-- ZONE [D]: Single-Entry Upcoming Events Strip -->
+            <div class="wf-zone" data-zone="D" role="button" tabindex="0" aria-pressed="false">
+              <div class="wf-zone-head">
+                <div class="wf-zone-id-group">
+                  <span class="wf-code">[D]</span>
+                  <span class="wf-zone-title">Single-Entry Upcoming Events Strip</span>
+                </div>
+                <span class="wf-pin">
+                  <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                  Enter Once -> Auto-Sync
+                </span>
+              </div>
+
+              <div class="wf-events-grid" id="wf-events-cards">
+                <!-- Hydrated cleanly from window.UCC_DATA -->
+              </div>
+
+              <div class="wf-guardrail">
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <div>
+                  <span class="wf-guardrail-title">PRIVATE HOLD BLOCKED: Jan 19 Soraya Invitation-Only Panel</span>
+                  <span>Visibility: <strong>Invite-Only</strong> &rarr; <span class="mono">0</span> public listing / <span class="mono">0</span> site search / <span class="mono">0</span> <span class="mono">.ics</span> calendar feed exposure.</span>
+                </div>
+              </div>
+              <div class="mobile-inspector-slot" data-mobile-slot="D"></div>
+            </div>
+
+            <!-- ZONE [E]: Rent Our Space Block -->
+            <div class="wf-zone" data-zone="E" role="button" tabindex="0" aria-pressed="false">
+              <div class="wf-zone-head">
+                <div class="wf-zone-id-group">
+                  <span class="wf-code">[E]</span>
+                  <span class="wf-zone-title">Rent Our Space Block (Primary Revenue Engine)</span>
+                </div>
+                <span class="wf-pin">
+                  <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                  <span class="mono">92%</span> Operating Revenue
+                </span>
+              </div>
+
+              <div class="wf-rent-grid" id="wf-rent-tiers">
+                <div class="wf-rent-card">
+                  <strong>Private Events (EN / ES)</strong>
+                  <div class="wf-rent-rate">$3,700 – $4,200</div>
+                  <div class="wf-rent-desc">Quinceañeras, weddings, banquets. Optional LACC parking &amp; security disclosures upfront.</div>
+                </div>
+                <div class="wf-rent-card">
+                  <strong>Film / TV / Commercial</strong>
+                  <div class="wf-rent-rate">$7,500 / 12-hr day</div>
+                  <div class="wf-rent-desc">Full 1924 building, 20 spots, on-site staff, alley load-in. Mandatory generator clause.</div>
+                </div>
+                <div class="wf-rent-card">
+                  <strong>Ukrainian &amp; Nonprofits</strong>
+                  <div class="wf-rent-rate">Board-reviewed</div>
+                  <div class="wf-rent-desc">Standardized written inquiry covering hard operating costs with transparent Board review.</div>
+                </div>
+              </div>
+
+              <div class="wf-flow-bar">
+                <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                <span>Conditional Inquiry Form &rarr; Instant Ref <span class="mono">#UCC-REQ</span> + Rate PDF &rarr; Hall Manager + Board Escalation SLA</span>
+              </div>
+
+              <div class="wf-guardrail">
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>
+                <div>
+                  <span class="wf-guardrail-title">Confidential Master Calendar NEVER Exposed Publicly</span>
+                  <span>No public live booking grid — protects private client safety, VIP holds, and Board rental pricing discretion.</span>
+                </div>
+              </div>
+              <div class="mobile-inspector-slot" data-mobile-slot="E"></div>
+            </div>
+
+            <!-- ZONE [F]: Community & Newcomer Hub -->
+            <div class="wf-zone" data-zone="F" role="button" tabindex="0" aria-pressed="false">
+              <div class="wf-zone-head">
+                <div class="wf-zone-id-group">
+                  <span class="wf-code">[F]</span>
+                  <span class="wf-zone-title">Community &amp; Newcomer Resource Hub</span>
+                </div>
+                <span class="wf-pin">
+                  <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                  <span class="mono">90-Day</span> Review Cycle
+                </span>
+              </div>
+
+              <div class="wf-community-grid">
+                <div class="wf-resident-list" id="wf-residents-list">
+                  <div class="wf-resident-item"><strong>Ridna Shkola LA</strong><span>Saturday School</span></div>
+                  <div class="wf-resident-item"><strong>Ukrainian Art Center (UAC)</strong><span>Gallery &amp; Film Fest</span></div>
+                  <div class="wf-resident-item"><strong>Chervona Kalyna Ensemble</strong><span>Folk Dance Studio</span></div>
+                </div>
+                <div class="wf-guardrail">
+                  <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                  <div>
+                    <span class="wf-guardrail-title">LA Know Your Rights PDFs (EN / УКР / ES)</span>
+                    <span>Reviewed every <span class="mono">90</span> days (CD13, CHIRLA, IRC LA, IILA). <strong>Zero personal immigration data collected</strong> — static outbound downloads only.</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mobile-inspector-slot" data-mobile-slot="F"></div>
+            </div>
+
+            <!-- ZONE [G]: Get Involved + Dual-Entity Giving Band -->
+            <div class="wf-zone" data-zone="G" role="button" tabindex="0" aria-pressed="false">
+              <div class="wf-zone-head">
+                <div class="wf-zone-id-group">
+                  <span class="wf-code">[G]</span>
+                  <span class="wf-zone-title">Get Involved &amp; Dual-Entity Giving Band</span>
+                </div>
+                <span class="wf-pin">
+                  <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                  IRS Legal Firewall
+                </span>
+              </div>
+
+              <div class="wf-firewall-wrap">
+                <div class="wf-entity-box c3">
+                  <span class="wf-entity-code">501(c)(3) · TAX-DEDUCTIBLE</span>
+                  <div><strong>UCC Foundation (UCCF)</strong></div>
+                  <div style="color:var(--ink-2);margin-top:3px;">Charitable grants, Holodomor education, youth arts, community aid.</div>
+                </div>
+                <div class="wf-firewall-divider" aria-label="Legal firewall between 501(c)(3) and 501(c)(4)">
+                  <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                  <span>LEGAL FIREWALL</span>
+                </div>
+                <div class="wf-entity-box c4">
+                  <span class="wf-entity-code">501(c)(4) · NON-DEDUCTIBLE</span>
+                  <div><strong>UCC (YKO) Building &amp; Ops</strong></div>
+                  <div style="color:var(--ink-2);margin-top:3px;">1924 hall preservation, HVAC/plumbing, civic life via Givebutter <span class="mono">7tIRvY</span>.</div>
+                </div>
+              </div>
+
+              <div class="wf-involved-subgrid">
+                <div class="wf-sub-module">
+                  <strong>Membership (<span class="mono">$25–$75/yr</span>)</strong>
+                  <p>Corrected <span class="mono">4315 Melrose Ave</span> PDF + online application + CA Corp Code <span class="mono">§§20–21</span> paperless opt-in.</p>
+                </div>
+                <div class="wf-sub-module">
+                  <strong>Reusable Volunteer Shift Hub</strong>
+                  <p>One recurring event-shift signup form (setup, welcome desk, kitchen, teardown). Rosters stay coordinator-private.</p>
+                </div>
+              </div>
+              <div class="mobile-inspector-slot" data-mobile-slot="G"></div>
+            </div>
+
+            <!-- ZONE [H]: Direct Constant Contact Signup & Clean Footer -->
+            <div class="wf-zone" data-zone="H" role="button" tabindex="0" aria-pressed="false">
+              <div class="wf-zone-head">
+                <div class="wf-zone-id-group">
+                  <span class="wf-code">[H]</span>
+                  <span class="wf-zone-title">Direct Constant Contact Signup &amp; Clean Footer</span>
+                </div>
+                <span class="wf-pin">
+                  <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  Separate from Membership
+                </span>
+              </div>
+
+              <div class="wf-footer-grid">
+                <div class="wf-cc-box">
+                  <strong>Constant Contact Newsletter (EN / УКР / ES)</strong>
+                  <div style="font-size:0.76rem;color:var(--amber-text);margin-top:3px;font-weight:600;">Strictly separate from voting Membership roster — prevents unvetted roster bloat.</div>
+                  <div class="wf-input-mock" aria-hidden="true">
+                    <span class="wf-input-field" id="wf-cc-placeholder">Enter your email address</span>
+                    <span class="wf-input-btn" id="wf-cc-btn">Subscribe</span>
+                  </div>
+                </div>
+                <div class="wf-cc-box">
+                  <strong>Verified Footer &amp; Legal Disclosures</strong>
+                  <div style="font-size:0.76rem;color:var(--ink-2);margin-top:4px;line-height:1.45;">
+                    <span class="mono">4315 Melrose Ave, LA 90029</span> · <span class="mono">(323) 665-3703</span><br />
+                    Explicit <span class="mono">501(c)(4)</span> vs <span class="mono">501(c)(3)</span> notice · Privacy Policy · Terms · Board Governance link.
+                  </div>
+                </div>
+              </div>
+              <div class="mobile-inspector-slot" data-mobile-slot="H"></div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- RIGHT: LIVE ARCHITECTURAL INSPECTOR PANEL -->
+        <aside class="inspector-panel" id="desktop-inspector" aria-live="polite" aria-label="Zone inspector panel">
+          <div class="inspector-nav">
+            <div class="inspector-nav-title">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <span>Zone Inspector</span>
+              <span class="mono" id="insp-step-counter" style="font-size:0.78rem;opacity:0.85;">04/08</span>
+            </div>
+            <div class="inspector-step-btns">
+              <button type="button" class="step-btn" id="insp-prev" aria-label="Previous zone">Prev</button>
+              <button type="button" class="step-btn" id="insp-next" aria-label="Next zone">Next</button>
+            </div>
+          </div>
+
+          <div class="zone-pill-strip" id="zone-pill-strip" role="tablist" aria-label="Select blueprint zone">
+            <!-- Buttons A–H injected by JS -->
+          </div>
+
+          <div class="inspector-body" id="inspector-body">
+            <!-- Hydrated by JS -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. PLATFORM COMPARISON & PRESIDENT INDEPENDENCE HANDOVER GATE -->
+    <section class="handover-section" aria-labelledby="handover-heading">
+      <div class="section-head">
+        <h2 id="handover-heading">
+          <span class="sheet-tag">SHEET 02</span>
+          Platform Finalists &amp; “President Independence” Handover Test
+        </h2>
+        <p class="section-sub">No platform is approved until President Taras Semchyshyn (or an authorized officer) passes all <span class="mono">5</span> timed tasks solo.</p>
+      </div>
+
+      <!-- Platform Finalist Cards -->
+      <div class="platform-grid" id="platform-grid">
+        <!-- Finalist 1: WordPress -->
+        <article class="platform-card" data-platform="wp">
+          <div class="platform-card-top">
+            <span class="platform-badge">Finalist 1</span>
+            <span style="font-size:0.78rem;font-weight:600;color:var(--ink-3);">Open CMS</span>
+          </div>
+          <h3>Fresh Protected WordPress</h3>
+          <div class="platform-cost">
+            Architecture: <span class="mono">contentOnly</span> block locking + <strong>Polylang</strong> trilingual routing + single-entry Events CPT.
+          </div>
+          <ul class="platform-list">
+            <li>Strongest structural guardrails: locks layouts so editors change text/dates/photos without breaking design.</li>
+            <li>No per-word SaaS translation ceiling; full ownership of forms, data exports, and private event rules.</li>
+            <li>Replaces legacy cluttered WordPress install with a clean, lightweight, fast build.</li>
+          </ul>
+          <div class="platform-caution">
+            <strong>Governance Requirement:</strong> Requires a <strong>named technical caretaker or managed WordPress host</strong> for core/plugin security updates and backups.
+          </div>
+          <button type="button" class="btn-bp platform-select-btn" data-select-platform="wp">
+            Score WordPress on Handover Gate
+          </button>
+        </article>
+
+        <!-- Finalist 2: Squarespace + Weglot -->
+        <article class="platform-card selected-eval" data-platform="sqsp">
+          <div class="platform-card-top">
+            <span class="platform-badge">Finalist 2 · Taras’s Preference</span>
+            <span style="font-size:0.78rem;font-weight:600;color:var(--cobalt);">Managed SaaS</span>
+          </div>
+          <h3>Squarespace + Weglot</h3>
+          <div class="platform-cost">
+            Translation: <strong>Weglot Business</strong> <span class="mono">€290/yr</span> (<span class="mono">€870 / 3 yrs</span>) + Squarespace Core/Plus hosting.
+          </div>
+          <ul class="platform-list">
+            <li><strong>Zero server upkeep</strong>, zero plugin breakage, automatic SSL, and clean mobile-friendly editing UI.</li>
+            <li>Same-page <strong>EN | УКР | ES</strong> switching via Weglot with manual human glossary overrides for Ukrainian idioms.</li>
+            <li>Built-in <strong>Website Editor</strong> permission role limits accidental structural damage.</li>
+          </ul>
+          <div class="platform-caution">
+            <strong>Handover Verification Required:</strong> Must verify <strong>Website Editor</strong> role lock prevents styling drift and test Weglot Ukrainian (<span class="mono">Ґ, Є, І, Ї</span>) &amp; Spanish review workflow live.
+          </div>
+          <button type="button" class="btn-bp btn-bp-primary platform-select-btn" data-select-platform="sqsp">
+            Currently Scoring: Squarespace + Weglot
+          </button>
+        </article>
+
+        <!-- Conditional: Wix -->
+        <article class="platform-card" data-platform="wix">
+          <div class="platform-card-top">
+            <span class="platform-badge amber">Conditional Fallback</span>
+            <span style="font-size:0.78rem;font-weight:600;color:var(--ink-3);">Reserve Only</span>
+          </div>
+          <h3>Wix (Conditional Option)</h3>
+          <div class="platform-cost">
+            Status: Evaluate <strong>only if</strong> both Finalists fail the timed President Independence test or budget constraints shift.
+          </div>
+          <ul class="platform-list">
+            <li>Zero server maintenance and built-in Wix Multilingual without third-party connector fees.</li>
+            <li>Includes native event listings and simple form builders out of the box.</li>
+            <li>Freeform drag-and-drop editor makes it easier for non-technical editors to misalign spacing accidentally.</li>
+          </ul>
+          <div class="platform-caution">
+            <strong>Risk Watch:</strong> Strict pixel-position editing can cause mobile layout breaks and trilingual text overflow when Ukrainian strings run longer than English.
+          </div>
+          <button type="button" class="btn-bp platform-select-btn" data-select-platform="wix">
+            Score Wix on Handover Gate
+          </button>
+        </article>
+      </div>
+
+      <!-- Interactive 5-Task Timed Handover Gate -->
+      <div class="gate-box">
+        <div class="gate-header">
+          <div>
+            <h3>5-Task Timed Handover Gate — <span id="active-platform-label" style="color:var(--cobalt);">Squarespace + Weglot</span></h3>
+            <p>Tick each task as completed independently by the President without developer intervention to unlock approval.</p>
+          </div>
+          <div class="gate-status-pill" id="gate-status-pill" role="status" aria-live="polite">
+            <svg class="svg-icon" id="gate-status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <span id="gate-status-text">GATE: AWAITING TRIAL (0/5)</span>
+          </div>
+        </div>
+
+        <div class="gate-progress-track" aria-hidden="true">
+          <div class="gate-progress-fill" id="gate-progress-fill"></div>
+        </div>
+
+        <div class="task-list" id="handover-task-list">
+          <label class="task-row" data-task-index="0">
+            <input type="checkbox" class="task-checkbox" data-task="0" />
+            <div>
+              <div class="task-title">1. Post a new public event once (Single-Entry Sync)</div>
+              <div class="task-desc">Create an event with date, venue, ticket/promo code, audience language note, and parking block; confirm it auto-publishes to Homepage + Events page while keeping Invite-Only holds hidden.</div>
+            </div>
+            <span class="task-timing">&lt;= 10 min</span>
+          </label>
+
+          <label class="task-row" data-task-index="1">
+            <input type="checkbox" class="task-checkbox" data-task="1" />
+            <div>
+              <div class="task-title">2. Change parking instructions on an active event</div>
+              <div class="task-desc">Switch an event from LACC main garage ($500) to side lot ($200) or street parking in one field and verify the updated arrival guide appears immediately on mobile.</div>
+            </div>
+            <span class="task-timing">&lt;= 2 min</span>
+          </label>
+
+          <label class="task-row" data-task-index="2">
+            <input type="checkbox" class="task-checkbox" data-task="2" />
+            <div>
+              <div class="task-title">3. Flag &amp; review Ukrainian (УКР) and Spanish (ES) translations</div>
+              <div class="task-desc">Publish an English update, verify Ukrainian Cyrillic (Ґ, Є, І, Ї) &amp; Spanish rental/event text, and edit one translated phrase manually without touching layout code.</div>
+            </div>
+            <span class="task-timing">&lt;= 5 min</span>
+          </label>
+
+          <label class="task-row" data-task-index="3">
+            <input type="checkbox" class="task-checkbox" data-task="3" />
+            <div>
+              <div class="task-title">4. Swap a homepage hero or gallery photo safely</div>
+              <div class="task-desc">Replace a photo with a bright daylight community image without distorting aspect ratio, breaking mobile crops, or uploading multi-megabyte video bloat.</div>
+            </div>
+            <span class="task-timing">&lt;= 3 min</span>
+          </label>
+
+          <label class="task-row" data-task-index="4">
+            <input type="checkbox" class="task-checkbox" data-task="4" />
+            <div>
+              <div class="task-title">5. Cancel or relocate an event with alert banner + channel checklist</div>
+              <div class="task-desc">Turn on the auto-expiring [A] top alert bar, mark the event status changed, and check off the Constant Contact / Facebook / Instagram / Hall Manager broadcast list.</div>
+            </div>
+            <span class="task-timing">&lt;= 4 min</span>
+          </label>
+        </div>
+
+        <div class="gate-footer">
+          <span id="gate-summary-note">Passing requires <strong>5 / 5</strong> independent completions within target times. Scores are tracked separately per finalist above.</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-bp" id="btn-mark-all">Simulate All Passed</button>
+            <button type="button" class="btn-bp" id="btn-reset-gate">Reset Checklist</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bp-footnote">
+      <span>Ukrainian Culture Center Los Angeles (YKO) · Structural Wireframe &amp; Functional Blueprint · Board Preview Kit</span>
+      <span class="mono">DOC UCC-BP-2026 · REV 1.0</span>
+    </footer>
+  </main>
+
+  <script src="assets/js/ucc-data.js"></script>
+  <script src="assets/js/ucc-modals.js"></script>
+  <script>
+    (function () {
+      window.UCC_LANG = "en";
+      let activeZone = "D";
+      let activePlatform = "sqsp";
+
+      const platformNames = {
+        wp: "Fresh Protected WordPress",
+        sqsp: "Squarespace + Weglot",
+        wix: "Wix (Conditional Option)"
+      };
+
+      const platformScores = {
+        wp: [false, false, false, false, false],
+        sqsp: [false, false, false, false, false],
+        wix: [false, false, false, false, false]
+      };
+
+      const ZONES = {
+        A: {
+          code: "[A]",
+          index: "01/08",
+          title: "Optional Expiring Alert Bar",
+          whatVisitorsDo: "Immediately see time-critical operational notices (venue shift, weather move, LACC garage entrance change, or an active California civic petition) before scrolling — with one clear action link and clean dismissal.",
+          painPoint: "Prevents stale banners lingering for months after an event ends, and gives leadership a <=4-minute emergency broadcast strip when a last-minute venue or parking change happens.",
+          metrics: [
+            { label: "Auto-Expiration", val: "Date-TTL" },
+            { label: "Emergency Update", val: "<= 4 min" }
+          ],
+          guardrail: "Must include a mandatory auto-expiration timestamp so outdated alerts disappear automatically even if no volunteer remembers to unpublish them.",
+          demos: [
+            { label: "Preview Active Event + Parking Modal", primary: true, action: () => window.UCC_MODALS.openEvent("war-commemoration-2027", window.UCC_LANG) },
+            { label: "Simulate Alert Auto-Expiry Toast", primary: false, action: () => window.UCC_MODALS.toast("Alert bar TTL verified: auto-hides at scheduled cutoff with zero manual cleanup.") }
+          ]
+        },
+        B: {
+          code: "[B]",
+          index: "02/08",
+          title: "Top Navigation & Persistent Language Bar",
+          whatVisitorsDo: "Reach any of the 5 core hubs (Events, Visit & Rent, Community, Get Involved, About), switch seamlessly between EN | УКР | ES while staying on the exact same page, or open the dual-entity Donate flow from anywhere.",
+          painPoint: "Replaces bloated multi-row legacy menus and broken language switchers that bounce Ukrainian or Spanish visitors back to the English homepage — directly serving diaspora families and Spanish-speaking private hall renters.",
+          metrics: [
+            { label: "Core Hubs", val: "5 Max" },
+            { label: "Languages", val: "EN / УКР / ES" },
+            { label: "Same-Page URL", val: "100%" }
+          ],
+          guardrail: "Language switching must preserve the current route (e.g., /rent -> /es/rent) and render full Ukrainian Cyrillic (Ґ, Є, І, Ї) without fallback font glitches.",
+          demos: [
+            { label: "Test Dual-Entity Donate Button", primary: true, action: () => window.UCC_MODALS.openDonate() },
+            { label: "Cycle Language (EN -> УКР -> ES)", primary: false, action: () => cycleLanguage() }
+          ]
+        },
+        C: {
+          code: "[C]",
+          index: "03/08",
+          title: "Hero Zone — Daylight Gathering Photo & Dual CTAs",
+          whatVisitorsDo: "Understand within 3 seconds that UCC is Los Angeles’s welcoming cultural home on Melrose Avenue, then immediately take one of the two highest-value journeys: attend an upcoming event or inquire about renting the historic 1924 hall.",
+          painPoint: "Eliminates the legacy 23 MB / 6-second looping background video that stalled mobile phones on cellular data, drained battery, and buried the Rent Our Space path that funds 92% of Center operations.",
+          metrics: [
+            { label: "Legacy Video Removed", val: "23 MB / 6s" },
+            { label: "Target Photo Weight", val: "~180 KB" },
+            { label: "Primary Actions", val: "2 CTAs" }
+          ],
+          guardrail: "Daylight, warm human-centered photography replaces dark/empty hall shots so first-time visitors, families, and commercial scouts immediately feel welcome.",
+          demos: [
+            { label: "Test Upcoming Event Modal", primary: true, action: () => window.UCC_MODALS.openEvent("nsou-soraya-2027", window.UCC_LANG) },
+            { label: "Test Rental Inquiry", primary: false, action: () => window.UCC_MODALS.openRental("events", window.UCC_LANG) }
+          ]
+        },
+        D: {
+          code: "[D]",
+          index: "04/08",
+          title: "Single-Entry Events Strip & Private Hold Firewall",
+          whatVisitorsDo: "Browse verified public events (Jan 23 Soraya with one-click UCCLA20 discount code, Mar 14 Pysanka Festival, May 16 Annual Meeting), check audience language expectations, and read exact LACC/off-site parking guidance before leaving home.",
+          painPoint: "Solves two chronic operational failures at once: (1) eliminates double/triple manual posting across homepage, calendar, and archive, and (2) stops parking turnaways at 4315 Melrose by making verified parking guidance a mandatory event field.",
+          metrics: [
+            { label: "Post Event Target", val: "<= 10 min" },
+            { label: "Parking Edit Target", val: "<= 2 min" },
+            { label: "Private Leak Rate", val: "0%" }
+          ],
+          guardrail: "PRIVACY FIREWALL: Invitation-only events (such as the Jan 19 Soraya Invitation-Only Panel) are flagged Visibility: Invite-Only -> 0 public listing, 0 site search indexing, and 0 .ics feed exposure.",
+          demos: [
+            { label: "Open Soraya Event + UCCLA20 & Parking", primary: true, action: () => window.UCC_MODALS.openEvent("nsou-soraya-2027", window.UCC_LANG) },
+            { label: "Open Pysanka Festival Modal", primary: false, action: () => window.UCC_MODALS.openEvent("pysanka-festival-2027", window.UCC_LANG) }
+          ]
+        },
+        E: {
+          code: "[E]",
+          index: "05/08",
+          title: "Rent Our Space — Conditional Inquiry Engine",
+          whatVisitorsDo: "Select their exact rental category — Private Events (EN/ES at $3,700–$4,200), Film/TV/Commercial ($7,500/12-hr day with mandatory generator clause), or Cultural Nonprofit — review transparent baseline terms, and submit a structured inquiry with an instant reference number.",
+          painPoint: "Protects and grows the ~92% of UCC operating revenue that comes from hall rentals, captures Spanish-speaking quinceañera & family celebration leads directly in ES, and eliminates scattered voicemail/email back-and-forth with an automated backup escalation alert.",
+          metrics: [
+            { label: "Revenue Share", val: "92%" },
+            { label: "Film/TV Day Rate", val: "$7,500" },
+            { label: "Private Event Base", val: "$3.7k–$4.2k" }
+          ],
+          guardrail: "CONFIDENTIAL CALENDAR RULE: UCC’s master facility calendar is NEVER exposed publicly. Inquiries route privately to the Hall Manager + Board Rentals Team with a 2-business-day SLA.",
+          demos: [
+            { label: "Test Private Event Inquiry (EN/ES)", primary: true, action: () => window.UCC_MODALS.openRental("events", window.UCC_LANG) },
+            { label: "Test Film / TV $7,500 Inquiry", primary: false, action: () => window.UCC_MODALS.openRental("film", window.UCC_LANG) }
+          ]
+        },
+        F: {
+          code: "[F]",
+          index: "06/08",
+          title: "Community Organizations & Newcomer Hub",
+          whatVisitorsDo: "Discover UCC’s resident cultural institutions (Ridna Shkola Saturday School, Ukrainian Art Center, Chervona Kalyna Ensemble) and anonymously download verified multilingual Los Angeles Know Your Rights & newcomer support guides.",
+          painPoint: "Directly addresses community anxiety and attendance/rental drops linked to local ICE raid fears by offering trusted CD13, CHIRLA, IRC LA, and IILA resources in Ukrainian, English, and Spanish — without creating any digital liability.",
+          metrics: [
+            { label: "Audit Cadence", val: "90-Day" },
+            { label: "Personal Data Stored", val: "0 Fields" },
+            { label: "Resource Languages", val: "EN / УКР / ES" }
+          ],
+          guardrail: "ZERO DATA COLLECTION: Know Your Rights links go straight to verified municipal/nonprofit PDFs and hotlines. UCC collects zero names, addresses, or immigration statuses.",
+          demos: [
+            { label: "Open Community Event (Pysanka / UAC)", primary: true, action: () => window.UCC_MODALS.openEvent("pysanka-festival-2027", window.UCC_LANG) },
+            { label: "Test Volunteer Shift Signup", primary: false, action: () => window.UCC_MODALS.openVolunteer("pysanka-festival-2027") }
+          ]
+        },
+        G: {
+          code: "[G]",
+          index: "07/08",
+          title: "Get Involved & Dual-Entity IRS Legal Firewall",
+          whatVisitorsDo: "Choose clearly between (1) Tax-deductible gifts to UCC Foundation 501(c)(3), (2) Building preservation & operations gifts to UCC 501(c)(4) via Givebutter (7tIRvY), (3) Online/PDF Membership renewal, or (4) Event Volunteer shifts.",
+          painPoint: "Solves three critical governance issues: stops 501(c)(3)/501(c)(4) donor confusion, helps recover dues from ~250 total members (only ~70 currently paid) using a corrected 4315 Melrose Ave form + CA Corp Code §§20–21 paperless opt-in, and replaces ad-hoc volunteer spreadsheets.",
+          metrics: [
+            { label: "Paid / Total Members", val: "~70 / 250" },
+            { label: "Dues Range", val: "$25–$75/yr" },
+            { label: "Givebutter ID", val: "7tIRvY" }
+          ],
+          guardrail: "LEGAL FIREWALL: 501(c)(3) UCCF and 501(c)(4) UCC buttons, tax disclosures, and payment endpoints are visually and legally separated so funds are never commingled.",
+          demos: [
+            { label: "Test Dual-Entity Donate Modal", primary: true, action: () => window.UCC_MODALS.openDonate() },
+            { label: "Test Membership (4315 Melrose)", primary: false, action: () => window.UCC_MODALS.openMembership() },
+            { label: "Test Volunteer Shifts", primary: false, action: () => window.UCC_MODALS.openVolunteer("pysanka-festival-2027") }
+          ]
+        },
+        H: {
+          code: "[H]",
+          index: "08/08",
+          title: "Direct Constant Contact Signup & Clean Footer",
+          whatVisitorsDo: "Subscribe to monthly event announcements in EN, УКР, or ES via Constant Contact, verify UCC’s physical address (4315 Melrose Ave) and phone number, and review clear 501(c)(4) vs 501(c)(3) legal notices.",
+          painPoint: "Fixes a common nonprofit database mistake by keeping public Constant Contact email subscribers strictly separate from Board-ratified voting Members — preventing unapproved names from polluting governance lists and Annual Meeting notices.",
+          metrics: [
+            { label: "Email Provider", val: "Constant Contact" },
+            { label: "Roster Separation", val: "100% Strict" }
+          ],
+          guardrail: "Signing up for the newsletter never implies or initiates UCC voting membership; Member applications require sponsor endorsement and General Meeting ratification.",
+          demos: [
+            { label: "Simulate Constant Contact Opt-In", primary: true, action: () => window.UCC_MODALS.toast("Subscribed to Constant Contact list only — Membership roster untouched.") },
+            { label: "Compare with Membership Flow", primary: false, action: () => window.UCC_MODALS.openMembership() }
+          ]
+        }
+      };
+
+      const ZONE_ORDER = ["A", "B", "C", "D", "E", "F", "G", "H"];
+
+      function renderInspectorHtml(zoneKey) {
+        const z = ZONES[zoneKey];
+        const metricsHtml = z.metrics
+          .map((m) => `<span class="metric-chip">${m.label}: <span class="mono">${m.val}</span></span>`)
+          .join("");
+        const buttonsHtml = z.demos
+          .map(
+            (d, idx) =>
+              `<button type="button" class="btn-bp ${d.primary ? "btn-bp-primary" : ""}" data-demo-zone="${zoneKey}" data-demo-idx="${idx}">${d.label}</button>`
+          )
+          .join("");
+
+        return `
+          <div class="insp-heading-row">
+            <span class="insp-code-lg">${z.code}</span>
+            <h3>${z.title}</h3>
+          </div>
+
+          <div class="insp-section">
+            <h4>
+              <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              1. What visitors do here
+            </h4>
+            <p>${z.whatVisitorsDo}</p>
+          </div>
+
+          <div class="insp-section">
+            <h4>
+              <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              2. Exact UCC pain point solved
+            </h4>
+            <p>${z.painPoint}</p>
+            <div class="insp-metrics">${metricsHtml}</div>
+          </div>
+
+          <div class="insp-guardrail">
+            <strong>Architectural / Compliance Guardrail</strong>
+            <span>${z.guardrail}</span>
+          </div>
+
+          <div class="insp-actions">${buttonsHtml}</div>
+        `;
+      }
+
+      function bindDemoButtons(container) {
+        container.querySelectorAll("[data-demo-zone]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const zKey = btn.getAttribute("data-demo-zone");
+            const idx = Number(btn.getAttribute("data-demo-idx"));
+            const demo = ZONES[zKey] && ZONES[zKey].demos[idx];
+            if (demo && typeof demo.action === "function") demo.action();
+          });
+        });
+      }
+
+      function selectZone(zoneKey) {
+        if (!ZONES[zoneKey]) return;
+        activeZone = zoneKey;
+
+        // Update wireframe blocks
+        document.querySelectorAll(".wf-zone").forEach((el) => {
+          const isMatch = el.getAttribute("data-zone") === zoneKey;
+          el.classList.toggle("active", isMatch);
+          el.setAttribute("aria-pressed", isMatch ? "true" : "false");
+
+          const mobileSlot = el.querySelector(".mobile-inspector-slot");
+          if (mobileSlot) {
+            if (isMatch) {
+              mobileSlot.innerHTML = renderInspectorHtml(zoneKey);
+              mobileSlot.classList.add("open");
+              bindDemoButtons(mobileSlot);
+            } else {
+              mobileSlot.innerHTML = "";
+              mobileSlot.classList.remove("open");
+            }
+          }
+        });
+
+        // Update desktop inspector
+        const body = document.getElementById("inspector-body");
+        body.innerHTML = renderInspectorHtml(zoneKey);
+        bindDemoButtons(body);
+
+        document.getElementById("insp-step-counter").textContent = ZONES[zoneKey].index;
+
+        // Update pill strip
+        document.querySelectorAll(".zone-pill").forEach((pill) => {
+          const isMatch = pill.getAttribute("data-pill-zone") === zoneKey;
+          pill.classList.toggle("active", isMatch);
+          pill.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
+      }
+
+      function renderEventsWireframe(lang) {
+        const container = document.getElementById("wf-events-cards");
+        if (!container || !window.UCC_DATA) return;
+        const featuredIds = ["nsou-soraya-2027", "pysanka-festival-2027", "annual-meeting-2027"];
+        const list = featuredIds
+          .map((id) => window.UCC_DATA.events.find((e) => e.id === id))
+          .filter(Boolean);
+
+        container.innerHTML = list
+          .map((ev) => {
+            const d = ev[lang] || ev.en;
+            const tag = ev.promoCode
+              ? `CODE: ${ev.promoCode}`
+              : ev.id === "pysanka-festival-2027"
+              ? "LACC PARKING + ADA"
+              : "MEMBERS · GOVERNANCE";
+            return `
+              <div class="wf-ev-card">
+                <span class="wf-ev-date">${d.date}</span>
+                <div class="wf-ev-title">${d.title}</div>
+                <div class="wf-ev-meta">${d.venue}</div>
+                <span class="wf-ev-tag">${tag}</span>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function applyLanguage(lang) {
+        const safeLang = ["en", "uk", "es"].includes(lang) ? lang : "en";
+        window.UCC_LANG = safeLang;
+
+        document.querySelectorAll(".lang-btn").forEach((b) => {
+          const isMatch = b.getAttribute("data-lang") === safeLang;
+          b.classList.toggle("active", isMatch);
+          b.setAttribute("aria-pressed", isMatch ? "true" : "false");
+        });
+
+        if (!window.UCC_DATA || !window.UCC_DATA.i18n[safeLang]) return;
+        const t = window.UCC_DATA.i18n[safeLang];
+
+        // Update live schematic wireframe slots with verified trilingual copy
+        const alertEl = document.getElementById("wf-alert-copy");
+        if (alertEl) alertEl.textContent = t.alertText;
+
+        const brandEl = document.getElementById("wf-nav-brand");
+        if (brandEl) brandEl.textContent = `${t.brandName} · 1944`;
+
+        const hubsEl = document.getElementById("wf-nav-hubs");
+        if (hubsEl) {
+          hubsEl.innerHTML = [t.nav.events, t.nav.visitRent, t.nav.community, t.nav.involved, t.nav.about]
+            .map((label) => `<span class="wf-nav-pill">${label}</span>`)
+            .join("");
+        }
+
+        const donateEl = document.getElementById("wf-nav-donate");
+        if (donateEl) donateEl.textContent = t.nav.donate;
+
+        const heroTitle = document.getElementById("wf-hero-title");
+        if (heroTitle) heroTitle.textContent = t.hero.titleHeritage;
+        const heroSub = document.getElementById("wf-hero-sub");
+        if (heroSub) heroSub.textContent = t.hero.subHeritage;
+        const cta1 = document.getElementById("wf-hero-cta1");
+        if (cta1) cta1.textContent = t.hero.ctaEvents;
+        const cta2 = document.getElementById("wf-hero-cta2");
+        if (cta2) cta2.textContent = t.hero.ctaRent;
+
+        // Residents
+        const resEl = document.getElementById("wf-residents-list");
+        if (resEl && t.residents) {
+          resEl.innerHTML = t.residents
+            .map((r) => `<div class="wf-resident-item"><strong>${r.name}</strong><span>${r.role}</span></div>`)
+            .join("");
+        }
+
+        // Rentals
+        const rentEl = document.getElementById("wf-rent-tiers");
+        if (rentEl && t.rentalTabs) {
+          const rt = t.rentalTabs;
+          rentEl.innerHTML = `
+            <div class="wf-rent-card">
+              <strong>${rt.events.label}</strong>
+              <div class="wf-rent-rate">${rt.events.price}</div>
+              <div class="wf-rent-desc">${rt.events.summary}</div>
+            </div>
+            <div class="wf-rent-card">
+              <strong>${rt.film.label}</strong>
+              <div class="wf-rent-rate">${rt.film.price}</div>
+              <div class="wf-rent-desc">${rt.film.summary}</div>
+            </div>
+            <div class="wf-rent-card">
+              <strong>${rt.nonprofit.label}</strong>
+              <div class="wf-rent-rate">${rt.nonprofit.price}</div>
+              <div class="wf-rent-desc">${rt.nonprofit.summary}</div>
+            </div>
+          `;
+        }
+
+        // Constant Contact mock labels
+        const ccPh = document.getElementById("wf-cc-placeholder");
+        if (ccPh) ccPh.textContent = t.sections.newsletterPlaceholder;
+        const ccBtn = document.getElementById("wf-cc-btn");
+        if (ccBtn) ccBtn.textContent = t.sections.newsletterBtn;
+
+        // Language note confirmation
+        const noteEl = document.getElementById("lang-preview-note");
+        if (noteEl) {
+          const notes = {
+            en: "Active preview: English (EN). Switching stays on the same page and syncs interactive modals & Cyrillic (Ґ, Є, І, Ї).",
+            uk: "Активний перегляд: Українська (УКР · Ґ, Є, І, Ї). Перемикання залишає відвідувача на тій самій сторінці.",
+            es: "Vista activa: Español (ES). El selector mantiene la misma página para consultas de alquiler y eventos."
+          };
+          noteEl.textContent = notes[safeLang];
+        }
+
+        renderEventsWireframe(safeLang);
+      }
+
+      function cycleLanguage() {
+        const order = ["en", "uk", "es"];
+        const next = order[(order.indexOf(window.UCC_LANG) + 1) % order.length];
+        applyLanguage(next);
+        window.UCC_MODALS.toast(`Blueprint preview switched to ${next.toUpperCase()} (same page)`);
+      }
+
+      // Platform Handover Gate Logic
+      function renderHandoverGate() {
+        const checks = platformScores[activePlatform];
+        const passedCount = checks.filter(Boolean).length;
+        const allPassed = passedCount === 5;
+
+        document.getElementById("active-platform-label").textContent = platformNames[activePlatform];
+
+        // Update cards selection styling
+        document.querySelectorAll(".platform-card").forEach((card) => {
+          const key = card.getAttribute("data-platform");
+          const isSelected = key === activePlatform;
+          card.classList.toggle("selected-eval", isSelected);
+          const btn = card.querySelector(".platform-select-btn");
+          if (btn) {
+            const pCount = platformScores[key].filter(Boolean).length;
+            btn.classList.toggle("btn-bp-primary", isSelected);
+            btn.textContent = isSelected
+              ? `Currently Scoring: ${platformNames[key]} (${pCount}/5)`
+              : `Score ${platformNames[key]} (${pCount}/5)`;
+          }
+        });
+
+        // Update checkboxes & rows
+        document.querySelectorAll(".task-checkbox").forEach((cb) => {
+          const idx = Number(cb.getAttribute("data-task"));
+          cb.checked = !!checks[idx];
+          const row = cb.closest(".task-row");
+          if (row) row.classList.toggle("checked", !!checks[idx]);
+        });
+
+        // Update gate readout & progress bar
+        const pill = document.getElementById("gate-status-pill");
+        const statusText = document.getElementById("gate-status-text");
+        const statusIcon = document.getElementById("gate-status-icon");
+        const fill = document.getElementById("gate-progress-fill");
+
+        pill.classList.toggle("passed", allPassed);
+        fill.classList.toggle("passed", allPassed);
+        fill.style.width = `${(passedCount / 5) * 100}%`;
+
+        if (allPassed) {
+          statusText.textContent = "GATE: PASS — READY FOR HANDOVER (5/5)";
+          statusIcon.innerHTML = '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>';
+        } else if (passedCount === 0) {
+          statusText.textContent = "GATE: AWAITING TRIAL (0/5)";
+          statusIcon.innerHTML = '<circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>';
+        } else {
+          statusText.textContent = `GATE: NOT YET APPROVED (${passedCount}/5)`;
+          statusIcon.innerHTML = '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>';
+        }
+      }
+
+      function init() {
+        // Build Inspector pill strip A-H
+        const pillStrip = document.getElementById("zone-pill-strip");
+        pillStrip.innerHTML = ZONE_ORDER.map(
+          (k) => `<button type="button" class="zone-pill" role="tab" data-pill-zone="${k}">[${k}]</button>`
+        ).join("");
+
+        pillStrip.querySelectorAll(".zone-pill").forEach((pill) => {
+          pill.addEventListener("click", () => selectZone(pill.getAttribute("data-pill-zone")));
+        });
+
+        // Click / keyboard handlers on wireframe zones
+        document.querySelectorAll(".wf-zone").forEach((zoneEl) => {
+          const key = zoneEl.getAttribute("data-zone");
+          zoneEl.addEventListener("click", (e) => {
+            if (e.target.closest("button")) return;
+            selectZone(key);
+          });
+          zoneEl.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              if (e.target.closest("button")) return;
+              e.preventDefault();
+              selectZone(key);
+            }
+          });
+        });
+
+        // Inspector Prev / Next buttons
+        document.getElementById("insp-prev").addEventListener("click", () => {
+          const idx = ZONE_ORDER.indexOf(activeZone);
+          selectZone(ZONE_ORDER[(idx - 1 + ZONE_ORDER.length) % ZONE_ORDER.length]);
+        });
+        document.getElementById("insp-next").addEventListener("click", () => {
+          const idx = ZONE_ORDER.indexOf(activeZone);
+          selectZone(ZONE_ORDER[(idx + 1) % ZONE_ORDER.length]);
+        });
+
+        // Language switcher buttons
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang")));
+        });
+
+        // Header quick modal buttons
+        document.getElementById("btn-test-event").addEventListener("click", () => {
+          window.UCC_MODALS.openEvent("nsou-soraya-2027", window.UCC_LANG);
+        });
+        document.getElementById("btn-test-rental").addEventListener("click", () => {
+          window.UCC_MODALS.openRental("events", window.UCC_LANG);
+        });
+        document.getElementById("btn-test-donate").addEventListener("click", () => {
+          window.UCC_MODALS.openDonate();
+        });
+        document.getElementById("btn-test-membership").addEventListener("click", () => {
+          window.UCC_MODALS.openMembership();
+        });
+
+        // Platform selector buttons
+        document.querySelectorAll("[data-select-platform]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activePlatform = btn.getAttribute("data-select-platform");
+            renderHandoverGate();
+          });
+        });
+
+        // Handover task checkboxes
+        document.querySelectorAll(".task-checkbox").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            const idx = Number(cb.getAttribute("data-task"));
+            platformScores[activePlatform][idx] = cb.checked;
+            renderHandoverGate();
+          });
+        });
+
+        document.getElementById("btn-mark-all").addEventListener("click", () => {
+          platformScores[activePlatform] = [true, true, true, true, true];
+          renderHandoverGate();
+          window.UCC_MODALS.toast(`${platformNames[activePlatform]} passed all 5 President Independence handover tasks.`);
+        });
+
+        document.getElementById("btn-reset-gate").addEventListener("click", () => {
+          platformScores[activePlatform] = [false, false, false, false, false];
+          renderHandoverGate();
+        });
+
+        // Presenter shell postMessage integration
+        window.addEventListener("message", (event) => {
+          const data = event && event.data;
+          if (!data || typeof data !== "object") return;
+          if (data.type === "setLang" && data.lang) {
+            applyLanguage(data.lang);
+          } else if (data.type === "openModal" && data.modal && window.UCC_MODALS) {
+            switch (data.modal) {
+              case "event":
+                window.UCC_MODALS.openEvent(data.id || "nsou-soraya-2027", window.UCC_LANG);
+                break;
+              case "rental":
+                window.UCC_MODALS.openRental(data.rentalType || "events", window.UCC_LANG);
+                break;
+              case "donate":
+                window.UCC_MODALS.openDonate();
+                break;
+              case "membership":
+                window.UCC_MODALS.openMembership();
+                break;
+              case "volunteer":
+                window.UCC_MODALS.openVolunteer(data.id || "pysanka-festival-2027");
+                break;
+              default:
+                break;
+            }
+          } else if (data.type === "focusZone" && data.zone) {
+            selectZone(String(data.zone).toUpperCase());
+          }
+        });
+
+        // Initial render
+        applyLanguage("en");
+        selectZone("D");
+        renderHandoverGate();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

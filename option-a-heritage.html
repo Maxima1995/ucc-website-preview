@@ -1,0 +1,2905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ukrainian Culture Center Los Angeles — Est. 1944</title>
+  <meta name="description" content="Los Angeles’s historic home for Ukrainian culture since 1944. Concerts, cinema, community programs, and our landmark 1924 Melrose Avenue hall." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #FAF9F5;
+      --surface: #FFFFFF;
+      --ukr-blue: #0057B7;
+      --ukr-blue-deep: #0B3D91;
+      --ink: #0B2545;
+      --ink-secondary: #354C6A;
+      --ukr-yellow: #FFD700;
+      --ukr-yellow-rich: #F5C400;
+      --ukr-yellow-edge: #D9AD00;
+      --ukr-yellow-tint: #FFFBE6;
+      --ukr-blue-tint: #EEF5FC;
+      --hairline: #DDE3EC;
+      --hairline-dark: rgba(255, 255, 255, 0.2);
+      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --container: 1240px;
+      --gutter: clamp(18px, 3.2vw, 44px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--canvas);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.62;
+      color: var(--ink);
+      background: var(--canvas);
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background: var(--ukr-blue);
+      color: var(--surface);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ukr-blue);
+      outline-offset: 3px;
+    }
+
+    .footer :focus-visible,
+    .civic-bar :focus-visible {
+      outline-color: var(--ukr-yellow);
+    }
+
+    /* Crisp 2-Band Ukrainian Flag Hairline Edge */
+    .flag-edge {
+      height: 6px;
+      width: 100%;
+      background: linear-gradient(to bottom, var(--ukr-blue) 0 50%, var(--ukr-yellow) 50% 100%);
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.24em;
+      text-decoration-thickness: 1px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 1000;
+      background: var(--ink);
+      color: var(--canvas);
+      padding: 10px 16px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* ============================================================
+       1. TOP EXPIRING CIVIC NOTICE BAR
+       ============================================================ */
+    .civic-bar {
+      background: var(--ukr-blue-deep);
+      color: var(--surface);
+      border-bottom: 2px solid var(--ukr-yellow);
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+
+    .civic-bar[hidden] {
+      display: none;
+    }
+
+    .civic-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    .civic-bar-content {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      min-width: 0;
+    }
+
+    .civic-bar-accent {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .civic-bar-rule {
+      width: 3px;
+      height: 16px;
+      background: var(--ukr-yellow);
+      flex-shrink: 0;
+    }
+
+    .civic-bar-action {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--ukr-yellow);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 0.24em;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .civic-bar-action:hover {
+      color: var(--surface);
+    }
+
+    .civic-bar-dismiss {
+      background: none;
+      border: 1px solid transparent;
+      color: var(--surface);
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      opacity: 0.85;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .civic-bar-dismiss:hover {
+      opacity: 1;
+      border-color: var(--hairline-dark);
+    }
+
+    .civic-detail {
+      border-top: 1px solid var(--hairline-dark);
+      padding: 12px 0 14px;
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.92);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .civic-detail[hidden] {
+      display: none;
+    }
+
+    /* ============================================================
+       2. EDITORIAL MASTHEAD HEADER
+       ============================================================ */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 78px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-crest {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-city {
+      font-size: 0.82rem;
+      color: var(--ukr-blue);
+      font-weight: 500;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2vw, 28px);
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink);
+      padding: 6px 0;
+      position: relative;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--ukr-yellow-rich);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s ease;
+    }
+
+    .main-nav a:hover {
+      color: var(--ukr-blue);
+    }
+
+    .main-nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .masthead-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      border-right: 1px solid var(--hairline);
+      padding-right: 14px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      padding: 5px 7px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .lang-btn:hover {
+      color: var(--ukr-blue);
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      color: var(--ukr-blue-deep);
+      font-weight: 600;
+    }
+
+    .lang-btn[aria-pressed="true"]::after {
+      content: "";
+      position: absolute;
+      left: 7px;
+      right: 7px;
+      bottom: 0;
+      height: 2px;
+      background: var(--ukr-blue);
+    }
+
+    .lang-sep {
+      color: var(--hairline);
+      font-size: 0.8rem;
+      user-select: none;
+    }
+
+    /* Buttons — crisp architectural geometry in Ukrainian cobalt & sunlit yellow */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--ukr-blue);
+      border-radius: 2px;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--ukr-blue);
+      color: var(--surface);
+      border-color: var(--ukr-blue);
+    }
+
+    .btn-primary:hover {
+      background: var(--ukr-blue-deep);
+      border-color: var(--ukr-blue-deep);
+    }
+
+    .btn-yellow {
+      background: var(--ukr-yellow);
+      color: var(--ink);
+      border-color: var(--ukr-yellow-edge);
+    }
+
+    .btn-yellow:hover {
+      background: var(--ukr-yellow-rich);
+      border-color: var(--ink);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ukr-blue-deep);
+      border-color: var(--ukr-blue);
+    }
+
+    .btn-outline:hover {
+      background: var(--ukr-blue);
+      color: var(--surface);
+    }
+
+    .btn-subtle {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--hairline);
+    }
+
+    .btn-subtle:hover {
+      border-color: var(--ukr-blue);
+    }
+
+    .btn-donate {
+      padding: 9px 18px;
+      font-size: 0.88rem;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .mobile-toggle svg[hidden] {
+      display: none !important;
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--hairline);
+      background: var(--surface);
+      padding: 18px var(--gutter) 24px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 0;
+    }
+
+    .mobile-nav-list li {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .mobile-nav-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .mobile-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .mobile-lang-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--hairline);
+      padding: 3px;
+      background: var(--canvas);
+    }
+
+    /* ============================================================
+       3. ARCHITECTURAL EDITORIAL HERO
+       ============================================================ */
+    .hero {
+      padding-top: clamp(36px, 5.5vw, 72px);
+      padding-bottom: clamp(48px, 6.5vw, 86px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(24px, 4vw, 56px);
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      grid-column: 1 / span 7;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: clamp(4px, 1.5vw, 20px);
+    }
+
+    .hero-main {
+      max-width: 640px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.55rem, 4.9vw, 4.35rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.018em;
+      color: var(--ink);
+      margin: 0 0 24px;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.35vw, 1.14rem);
+      line-height: 1.68;
+      color: var(--ink-secondary);
+      margin: 0 0 34px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 14px;
+      margin-bottom: 44px;
+    }
+
+    .hero-colophon {
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 24px;
+      color: var(--ink-secondary);
+      font-size: 0.9rem;
+    }
+
+    .hero-colophon-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-colophon-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--ukr-yellow-rich);
+      border: 1px solid var(--ukr-blue);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .hero-plate-col {
+      grid-column: 8 / span 5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .museum-plate {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-top: 3px solid var(--ukr-blue);
+      padding: 12px;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .museum-plate-frame {
+      overflow: hidden;
+      background: var(--ukr-blue-deep);
+      aspect-ratio: 4 / 5;
+      width: 100%;
+    }
+
+    .museum-plate-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+    }
+
+    .museum-plate figcaption {
+      padding-top: 11px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      border-top: 1px solid var(--hairline);
+      margin-top: 12px;
+    }
+
+    .plate-num {
+      color: var(--ukr-blue);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       SHARED SECTION ARCHITECTURE
+       ============================================================ */
+    .section {
+      padding-top: clamp(56px, 7.2vw, 96px);
+      padding-bottom: clamp(56px, 7.2vw, 96px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section--white {
+      background: var(--surface);
+    }
+
+    .section--alabaster {
+      background: var(--canvas);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px 32px;
+      align-items: end;
+      margin-bottom: clamp(32px, 4vw, 48px);
+    }
+
+    .section-title {
+      grid-column: 1 / span 7;
+      font-family: var(--font-display);
+      font-size: clamp(2.05rem, 3.5vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .section-sub {
+      grid-column: 8 / span 5;
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+    }
+
+    /* ============================================================
+       4. UPCOMING PUBLIC SEASON (LINCOLN-CENTER RULED SCHEDULE)
+       ============================================================ */
+    .schedule-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 2px solid var(--ukr-blue);
+      border-bottom: 1px solid var(--hairline);
+      padding: 4px 0;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 24px;
+    }
+
+    .filter-tab {
+      background: none;
+      border: none;
+      padding: 13px 0;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s ease;
+    }
+
+    .filter-tab:hover {
+      color: var(--ukr-blue);
+    }
+
+    .filter-tab[aria-selected="true"] {
+      color: var(--ukr-blue-deep);
+      font-weight: 600;
+    }
+
+    .filter-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -5px;
+      height: 3px;
+      background: var(--ukr-yellow-rich);
+    }
+
+    .schedule-count {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    .season-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .season-row {
+      display: grid;
+      grid-template-columns: 148px 168px minmax(0, 1fr) auto;
+      gap: 20px 28px;
+      align-items: start;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--hairline);
+      transition: background-color 0.16s ease;
+    }
+
+    .season-date {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .season-day-num {
+      font-family: var(--font-display);
+      font-size: 2.65rem;
+      font-weight: 600;
+      line-height: 0.92;
+      color: var(--ukr-blue-deep);
+    }
+
+    .season-month-yr {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ukr-blue);
+    }
+
+    .season-time {
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    .season-thumb {
+      width: 168px;
+      aspect-ratio: 3 / 2;
+      border: 1px solid var(--hairline);
+      padding: 4px;
+      background: var(--canvas);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .season-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .season-body {
+      min-width: 0;
+    }
+
+    .season-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      margin-bottom: 6px;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+
+    .season-designation {
+      color: var(--ukr-blue);
+      font-weight: 600;
+    }
+
+    .promo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border: 1px solid var(--ukr-yellow-edge);
+      background: var(--ukr-yellow);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .promo-chip:hover {
+      background: var(--ukr-blue);
+      border-color: var(--ukr-blue);
+      color: var(--surface);
+    }
+
+    .season-title-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .season-title-btn:hover {
+      color: var(--ukr-blue);
+      text-decoration: underline;
+      text-decoration-color: var(--ukr-yellow-rich);
+      text-underline-offset: 0.16em;
+    }
+
+    .season-venue {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+
+    .season-venue svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--ukr-blue);
+    }
+
+    .season-summary {
+      margin: 0 0 10px;
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+      max-width: 60ch;
+    }
+
+    .season-audience {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .season-audience svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--ink-secondary);
+    }
+
+    .season-action {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      padding-top: 6px;
+    }
+
+    .schedule-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 24px;
+    }
+
+    .schedule-note {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .inline-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--ukr-blue-deep);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.24em;
+      text-decoration-color: var(--ukr-yellow-rich);
+      text-decoration-thickness: 2px;
+    }
+
+    .inline-link-btn:hover {
+      color: var(--ukr-blue);
+    }
+
+    /* ============================================================
+       5. ARCHITECTURAL VENUE & FILM/TV SHOWCASE
+       ============================================================ */
+    .venue-specs-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 2px solid var(--ukr-blue);
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: clamp(28px, 3.6vw, 44px);
+    }
+
+    .venue-spec-cell {
+      padding: 16px 18px 16px 0;
+      border-right: 1px solid var(--hairline);
+      padding-left: 18px;
+    }
+
+    .venue-spec-cell:first-child {
+      padding-left: 0;
+    }
+
+    .venue-spec-cell:last-child {
+      border-right: none;
+    }
+
+    .venue-spec-val {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--ukr-blue-deep);
+      display: block;
+    }
+
+    .venue-spec-label {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .venue-spread {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(24px, 3.5vw, 44px);
+      align-items: start;
+    }
+
+    .venue-plates {
+      grid-column: 1 / span 6;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .venue-plate-main {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      padding: 10px;
+      margin: 0;
+    }
+
+    .venue-plate-main img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .venue-plate-main figcaption {
+      padding-top: 9px;
+      margin-top: 9px;
+      border-top: 1px solid var(--hairline);
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .venue-plate-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .venue-plate-sub {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      padding: 8px;
+      margin: 0;
+    }
+
+    .venue-plate-sub img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .venue-plate-sub figcaption {
+      padding-top: 8px;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      line-height: 1.38;
+    }
+
+    .venue-ledger {
+      grid-column: 7 / span 6;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+    }
+
+    .rental-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .rental-tab {
+      background: var(--canvas);
+      border: none;
+      border-right: 1px solid var(--hairline);
+      padding: 15px 14px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      line-height: 1.32;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      text-align: left;
+      position: relative;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .rental-tab:last-child {
+      border-right: none;
+    }
+
+    .rental-tab:hover {
+      color: var(--ukr-blue);
+    }
+
+    .rental-tab[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--ukr-blue-deep);
+      font-weight: 600;
+    }
+
+    .rental-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--ukr-blue) 0 55%, var(--ukr-yellow-rich) 55% 100%);
+    }
+
+    .rental-panel {
+      padding: clamp(22px, 3vw, 34px);
+    }
+
+    .rental-rate-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 18px;
+    }
+
+    .rental-track-title {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .rental-price {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ukr-blue);
+    }
+
+    .rental-summary {
+      margin: 0 0 22px;
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .rental-bullets {
+      list-style: none;
+      margin: 0 0 28px;
+      padding: 0;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .rental-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 0.92rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .rental-bullets svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--ukr-blue);
+    }
+
+    .rental-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 20px;
+    }
+
+    .rental-confidential {
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    /* ============================================================
+       6. RESIDENT ORGANIZATIONS & REVIEWED NEWCOMER SUPPORT
+       ============================================================ */
+    .residents-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 2px solid var(--ukr-blue);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .resident-plate {
+      padding: 28px 26px 30px;
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .resident-plate:first-child {
+      padding-left: 0;
+    }
+
+    .resident-plate:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .resident-photo {
+      border: 1px solid var(--hairline);
+      padding: 6px;
+      background: var(--canvas);
+      margin-bottom: 18px;
+    }
+
+    .resident-photo img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .resident-name {
+      font-family: var(--font-display);
+      font-size: 1.62rem;
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+
+    .resident-role {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ukr-blue);
+      margin: 0 0 12px;
+    }
+
+    .resident-desc {
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+      margin: 0;
+      line-height: 1.62;
+    }
+
+    .resources-block {
+      margin-top: clamp(40px, 5vw, 60px);
+    }
+
+    .resources-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 24px;
+      margin-bottom: 16px;
+    }
+
+    .resources-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.4vw, 2.15rem);
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .resources-cadence {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.86rem;
+      color: var(--ukr-blue);
+      font-weight: 600;
+    }
+
+    .resources-index {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 2px solid var(--ukr-blue);
+    }
+
+    .resource-row {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1.15fr) minmax(0, 1.35fr);
+      gap: 14px 28px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--hairline);
+      align-items: baseline;
+    }
+
+    .resource-num {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ukr-blue);
+    }
+
+    .resource-title {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 600;
+      line-height: 1.22;
+      margin: 0 0 5px;
+      color: var(--ink);
+    }
+
+    .resource-org {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .resource-desc {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       7. GET INVOLVED & DUAL-ENTITY GIVING BAND
+       ============================================================ */
+    .involved-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-top: 3px solid var(--ukr-blue);
+      margin-bottom: clamp(32px, 4vw, 48px);
+    }
+
+    .involved-col {
+      padding: clamp(24px, 3vw, 34px);
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .involved-col:last-child {
+      border-right: none;
+    }
+
+    .involved-icon {
+      color: var(--ukr-blue);
+      margin-bottom: 14px;
+    }
+
+    .involved-title {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .involved-desc {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .dual-entity-box {
+      border: 1px solid var(--hairline);
+      border-top: 3px solid var(--ukr-yellow-rich);
+      background: var(--surface);
+    }
+
+    .dual-entity-head {
+      padding: clamp(22px, 2.8vw, 32px);
+      border-bottom: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px 28px;
+      align-items: end;
+    }
+
+    .dual-entity-title {
+      grid-column: 1 / span 6;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.12;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .dual-entity-sub {
+      grid-column: 7 / span 6;
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+    }
+
+    .dual-entity-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .entity-pane {
+      padding: clamp(20px, 3vw, 34px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .entity-pane .btn {
+      white-space: normal;
+      text-align: center;
+    }
+
+    .entity-pane:first-child {
+      border-right: 1px solid var(--hairline);
+    }
+
+    .entity-code {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border: 1px solid var(--ukr-blue);
+      background: var(--ukr-blue-tint);
+      color: var(--ukr-blue-deep);
+      margin-bottom: 12px;
+    }
+
+    .entity-code--yellow {
+      border-color: var(--ukr-yellow-edge);
+      background: var(--ukr-yellow-tint);
+      color: var(--ink);
+    }
+
+    .entity-name {
+      font-family: var(--font-display);
+      font-size: 1.62rem;
+      font-weight: 600;
+      line-height: 1.18;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .entity-copy {
+      margin: 0 0 14px;
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .entity-tax-note {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* ============================================================
+       8. LEADERSHIP, VISIT & NEWSLETTER BAND
+       ============================================================ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(28px, 4vw, 56px);
+      align-items: start;
+    }
+
+    .leadership-col {
+      grid-column: 1 / span 7;
+    }
+
+    .leadership-spread {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 28px;
+    }
+
+    .leadership-photo {
+      border: 1px solid var(--hairline);
+      padding: 6px;
+      background: var(--canvas);
+      margin: 0;
+    }
+
+    .leadership-photo img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .leadership-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.6vw, 2.3rem);
+      font-weight: 600;
+      line-height: 1.12;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    .leadership-desc {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+      line-height: 1.66;
+    }
+
+    .visit-block-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .visit-block-sub {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+    }
+
+    .visit-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .visit-fact-label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ukr-blue);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .visit-fact-value {
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .newsletter-col {
+      grid-column: 8 / span 5;
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      position: relative;
+      padding: clamp(28px, 3.2vw, 38px) clamp(24px, 3vw, 36px) clamp(24px, 3vw, 36px);
+    }
+
+    .newsletter-col::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      right: -1px;
+      height: 6px;
+      background: linear-gradient(to bottom, var(--ukr-blue) 0 50%, var(--ukr-yellow) 50% 100%);
+    }
+
+    .newsletter-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.12;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    .newsletter-sub {
+      margin: 0 0 22px;
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .form-field {
+      margin-bottom: 14px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 11px 13px;
+      background: var(--surface);
+      border: 1px solid #C2CCE0;
+      border-radius: 2px;
+      font-size: 0.94rem;
+      color: var(--ink);
+      transition: border-color 0.15s ease;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      border-color: var(--ukr-blue);
+    }
+
+    .newsletter-submit {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .newsletter-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--ukr-blue);
+      background: var(--ukr-blue-tint);
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .newsletter-feedback[hidden] {
+      display: none;
+    }
+
+    .newsletter-disclaimer {
+      margin: 14px 0 0;
+      font-size: 0.81rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       9. DEEP UKRAINIAN ROYAL BLUE FOOTER
+       ============================================================ */
+    .footer {
+      background: var(--ukr-blue-deep);
+      color: var(--surface);
+      border-top: 4px solid var(--ukr-yellow);
+      padding-top: clamp(48px, 6vw, 72px);
+      padding-bottom: 36px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 32px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .footer-brand-col {
+      grid-column: 1 / span 5;
+    }
+
+    .footer-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .footer-crest {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px;
+      border: 1px solid var(--hairline-dark);
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--surface);
+    }
+
+    .footer-brand-sub {
+      font-size: 0.85rem;
+      color: var(--ukr-yellow);
+      font-weight: 500;
+    }
+
+    .footer-address {
+      font-style: normal;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.88);
+      margin: 0;
+    }
+
+    .footer-address a {
+      color: var(--surface);
+      text-decoration: none;
+    }
+
+    .footer-address a:hover {
+      text-decoration: underline;
+      color: var(--ukr-yellow);
+    }
+
+    .footer-links-col {
+      grid-column: 7 / span 3;
+    }
+
+    .footer-actions-col {
+      grid-column: 10 / span 3;
+    }
+
+    .footer-col-heading {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 600;
+      color: var(--ukr-yellow);
+      margin: 0 0 14px;
+    }
+
+    .footer-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer-list li {
+      margin-bottom: 9px;
+    }
+
+    .footer-list a,
+    .footer-list button {
+      background: none;
+      border: none;
+      padding: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .footer-list a:hover,
+    .footer-list button:hover {
+      color: var(--ukr-yellow);
+      text-decoration: underline;
+      text-decoration-color: var(--ukr-yellow);
+    }
+
+    .footer-legal {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px 32px;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .footer-legal-text {
+      max-width: 72ch;
+      margin: 0;
+    }
+
+    .footer-legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .footer-legal-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--ukr-yellow);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .footer-legal-links button:hover {
+      color: var(--surface);
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS (1080px, 860px, 600px, 320px safe)
+       ============================================================ */
+    @media (max-width: 1080px) {
+      .main-nav {
+        display: none;
+      }
+      .masthead-controls .lang-switcher {
+        border-right: none;
+        padding-right: 0;
+      }
+      .mobile-toggle {
+        display: inline-flex;
+      }
+      .season-row {
+        grid-template-columns: 124px 136px minmax(0, 1fr);
+      }
+      .season-action {
+        grid-column: 3;
+        align-items: flex-start;
+        padding-top: 4px;
+      }
+      .venue-plates,
+      .venue-ledger {
+        grid-column: 1 / -1;
+      }
+      .leadership-col,
+      .newsletter-col {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hero-copy,
+      .hero-plate-col {
+        grid-column: 1 / -1;
+      }
+      .museum-plate-frame {
+        aspect-ratio: 4 / 3;
+      }
+      .section-title,
+      .section-sub {
+        grid-column: 1 / -1;
+      }
+      .venue-specs-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .venue-spec-cell:nth-child(2) {
+        border-right: none;
+      }
+      .venue-spec-cell:nth-child(1),
+      .venue-spec-cell:nth-child(2) {
+        border-bottom: 1px solid var(--hairline);
+      }
+      .venue-spec-cell:nth-child(3) {
+        padding-left: 0;
+      }
+      .residents-grid,
+      .involved-strip,
+      .dual-entity-grid {
+        grid-template-columns: 1fr;
+      }
+      .resident-plate {
+        padding: 26px 0;
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .resident-plate:last-child {
+        border-bottom: none;
+      }
+      .resource-row {
+        grid-template-columns: 44px minmax(0, 1fr);
+      }
+      .resource-desc {
+        grid-column: 2;
+      }
+      .involved-col {
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .involved-col:last-child {
+        border-bottom: none;
+      }
+      .dual-entity-title,
+      .dual-entity-sub {
+        grid-column: 1 / -1;
+      }
+      .entity-pane:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .footer-brand-col,
+      .footer-links-col,
+      .footer-actions-col {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .masthead-controls .lang-switcher,
+      .masthead-controls .btn-donate {
+        display: none;
+      }
+      .brand-name {
+        font-size: 1.14rem;
+      }
+      .season-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .season-date {
+        flex-direction: row;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+      }
+      .season-day-num {
+        font-size: 2rem;
+      }
+      .season-thumb {
+        width: 100%;
+        max-width: 280px;
+      }
+      .season-action {
+        grid-column: 1;
+        width: 100%;
+      }
+      .season-action .btn {
+        width: 100%;
+      }
+      .rental-tabs {
+        grid-template-columns: 1fr;
+      }
+      .rental-tab {
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .rental-tab:last-child {
+        border-bottom: none;
+      }
+      .venue-plate-pair {
+        grid-template-columns: 1fr;
+      }
+      .leadership-spread {
+        grid-template-columns: 1fr;
+      }
+      .visit-facts {
+        grid-template-columns: 1fr;
+      }
+      .resource-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .resource-desc {
+        grid-column: 1;
+      }
+      .hero-actions .btn {
+        width: 100%;
+      }
+      .dual-entity-grid {
+        grid-template-columns: 1fr;
+      }
+      .entity-pane:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .footer-legal-links {
+        width: 100%;
+        gap: 10px 14px;
+      }
+      .footer-legal-links span {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" id="skip-link">Skip to main content</a>
+
+  <!-- Crisp 2-Band Ukrainian Flag Top Edge -->
+  <div class="flag-edge" aria-hidden="true"></div>
+
+  <!-- 1. TOP EXPIRING CIVIC NOTICE BAR -->
+  <aside class="civic-bar" id="civic-bar" aria-label="Civic announcement">
+    <div class="container">
+      <div class="civic-bar-inner">
+        <div class="civic-bar-content">
+          <span class="civic-bar-accent">
+            <span class="civic-bar-rule" aria-hidden="true"></span>
+            <span id="alert-text"></span>
+          </span>
+          <button type="button" class="civic-bar-action" id="alert-action" aria-expanded="false" aria-controls="civic-detail">
+            <span id="alert-action-label"></span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <button type="button" class="civic-bar-dismiss" id="civic-dismiss" aria-label="Dismiss civic notice">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="civic-detail" id="civic-detail" hidden>
+        <span id="civic-detail-copy"></span>
+        <button type="button" class="civic-bar-action" id="civic-detail-cta"></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 2. EDITORIAL MASTHEAD HEADER -->
+  <header class="masthead" id="top">
+    <div class="container masthead-inner">
+      <a class="brand" href="#top">
+        <img src="assets/img/ucc-crest.png" alt="Ukrainian Culture Center Los Angeles Crest" class="brand-crest" width="44" height="44" />
+        <span class="brand-text">
+          <span class="brand-name" id="brand-name"></span>
+          <span class="brand-city" id="brand-city"></span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#events" data-nav="events"></a>
+        <a href="#visit-rent" data-nav="visitRent"></a>
+        <a href="#community" data-nav="community"></a>
+        <a href="#involved" data-nav="involved"></a>
+        <a href="#about" data-nav="about"></a>
+      </nav>
+
+      <div class="masthead-controls">
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang="uk" aria-pressed="false">Українська</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">Español</button>
+        </div>
+
+        <button type="button" class="btn btn-yellow btn-donate" id="header-donate-btn"></button>
+
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <svg id="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          <svg id="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <ul class="mobile-nav-list">
+        <li><a href="#events" data-nav="events"></a></li>
+        <li><a href="#visit-rent" data-nav="visitRent"></a></li>
+        <li><a href="#community" data-nav="community"></a></li>
+        <li><a href="#involved" data-nav="involved"></a></li>
+        <li><a href="#about" data-nav="about"></a></li>
+      </ul>
+      <div class="mobile-controls-row">
+        <div class="mobile-lang-group" role="group" aria-label="Mobile language selector">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" class="lang-btn" data-lang="uk" aria-pressed="false">Українська</button>
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">Español</button>
+        </div>
+        <button type="button" class="btn btn-yellow" id="mobile-donate-btn"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 3. ARCHITECTURAL EDITORIAL HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-main">
+            <h1 class="hero-title" id="hero-title"></h1>
+            <p class="hero-sub" id="hero-sub"></p>
+            <div class="hero-actions">
+              <a href="#events" class="btn btn-primary" id="hero-cta-events"></a>
+              <a href="#visit-rent" class="btn btn-outline" id="hero-cta-rent"></a>
+            </div>
+          </div>
+
+          <div class="hero-colophon tabular" id="hero-colophon"></div>
+        </div>
+
+        <div class="hero-plate-col">
+          <figure class="museum-plate">
+            <div class="museum-plate-frame">
+              <img src="assets/img/hero-dancers-hall.jpg" alt="Ukrainian dancers performing beneath the historic 1924 cobalt-blue and gold vaulted dome at 4315 Melrose Avenue" />
+            </div>
+            <figcaption>
+              <span id="hero-caption"></span>
+              <span class="plate-num tabular">1924 · LA</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. UPCOMING PUBLIC SEASON (LINCOLN-CENTER STYLE RULED SCHEDULE) -->
+    <section class="section section--white" id="events" aria-labelledby="events-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="events-heading"></h2>
+          <p class="section-sub" id="events-sub"></p>
+        </div>
+
+        <div class="schedule-bar">
+          <div class="filter-tabs" role="tablist" aria-label="Event categories" id="event-filters"></div>
+          <span class="schedule-count tabular" id="schedule-count"></span>
+        </div>
+
+        <ol class="season-list" id="season-list"></ol>
+
+        <div class="schedule-footer">
+          <p class="schedule-note" id="schedule-note"></p>
+          <button type="button" class="inline-link-btn" id="view-all-events-btn">
+            <span id="view-all-events-label"></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ARCHITECTURAL VENUE & FILM/TV SHOWCASE -->
+    <section class="section section--alabaster" id="visit-rent" aria-labelledby="rent-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="rent-heading"></h2>
+          <p class="section-sub" id="rent-sub"></p>
+        </div>
+
+        <div class="venue-specs-strip tabular" id="venue-specs-strip"></div>
+
+        <div class="venue-spread">
+          <div class="venue-plates">
+            <figure class="venue-plate-main">
+              <img src="assets/img/venue-main-hall.jpg" alt="Sunlit architectural Main Hall viewed from the 1924 theatre stage" loading="eager" />
+              <figcaption>
+                <span id="plate-cap-main"></span>
+                <span class="plate-num tabular">~5,000 sq ft</span>
+              </figcaption>
+            </figure>
+            <div class="venue-plate-pair">
+              <figure class="venue-plate-sub">
+                <img src="assets/img/venue-banquet-balcony.jpg" alt="Grand balcony view of the Main Hall set for a banquet and screening" loading="eager" />
+                <figcaption id="plate-cap-balcony"></figcaption>
+              </figure>
+              <figure class="venue-plate-sub">
+                <img src="assets/img/exterior-melrose.jpg" alt="Historic 1924 facade at 4315 Melrose Avenue with United States and Ukrainian flags" loading="eager" />
+                <figcaption id="plate-cap-exterior"></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="venue-ledger">
+            <div class="rental-tabs" role="tablist" aria-label="Rental categories" id="rental-tabs"></div>
+            <div class="rental-panel" id="rental-panel" role="tabpanel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RESIDENT ORGANIZATIONS & REVIEWED NEWCOMER SUPPORT -->
+    <section class="section section--white" id="community" aria-labelledby="community-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="community-heading"></h2>
+          <p class="section-sub" id="community-sub"></p>
+        </div>
+
+        <div class="residents-grid" id="residents-grid"></div>
+
+        <div class="resources-block">
+          <div class="resources-header">
+            <h3 class="resources-heading" id="resources-heading"></h3>
+            <span class="resources-cadence" id="resources-cadence"></span>
+          </div>
+          <ol class="resources-index" id="resources-index"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GET INVOLVED & DUAL-ENTITY GIVING BAND -->
+    <section class="section section--alabaster" id="involved" aria-labelledby="involved-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="involved-heading"></h2>
+          <p class="section-sub" id="involved-sub"></p>
+        </div>
+
+        <div class="involved-strip" id="involved-strip"></div>
+
+        <div class="dual-entity-box">
+          <div class="dual-entity-head">
+            <h3 class="dual-entity-title" id="donate-heading"></h3>
+            <p class="dual-entity-sub" id="donate-sub"></p>
+          </div>
+          <div class="dual-entity-grid" id="dual-entity-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. LEADERSHIP, VISIT & CONSTANT CONTACT NEWSLETTER BAND -->
+    <section class="section section--white" id="about" aria-labelledby="leadership-heading">
+      <div class="container about-grid">
+        <div class="leadership-col">
+          <div class="leadership-spread">
+            <figure class="leadership-photo">
+              <img src="assets/img/community-board.jpg" alt="UCC Board of Directors speaking on stage at 4315 Melrose Avenue" loading="eager" />
+            </figure>
+            <div>
+              <h2 class="leadership-title" id="leadership-heading"></h2>
+              <p class="leadership-desc" id="leadership-desc"></p>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="visit-block-title" id="visit-title"></h3>
+            <p class="visit-block-sub" id="visit-sub"></p>
+            <div class="visit-facts tabular" id="visit-facts"></div>
+          </div>
+        </div>
+
+        <aside class="newsletter-col" aria-labelledby="newsletter-heading">
+          <h2 class="newsletter-title" id="newsletter-heading"></h2>
+          <p class="newsletter-sub" id="newsletter-sub"></p>
+          <form id="newsletter-form">
+            <div class="form-field">
+              <label for="nl-email" id="nl-email-label"></label>
+              <input type="email" id="nl-email" class="form-input" required autocomplete="email" />
+            </div>
+            <div class="form-field">
+              <label for="nl-lang" id="nl-lang-label"></label>
+              <select id="nl-lang" class="form-select">
+                <option value="en">English</option>
+                <option value="uk">Українська (Ukrainian)</option>
+                <option value="es">Español (Spanish)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary newsletter-submit" id="nl-submit-btn"></button>
+            <div class="newsletter-feedback" id="nl-feedback" role="status" aria-live="polite" hidden></div>
+            <p class="newsletter-disclaimer" id="nl-disclaimer"></p>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. DEEP PRUSSIAN COBALT FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <div class="footer-brand-row">
+            <img src="assets/img/ucc-crest.png" alt="Ukrainian Culture Center Los Angeles Crest" class="footer-crest" width="48" height="48" />
+            <div>
+              <div class="footer-brand-name" id="footer-brand-name"></div>
+              <div class="footer-brand-sub tabular" id="footer-brand-sub"></div>
+            </div>
+          </div>
+          <address class="footer-address tabular">
+            4315 Melrose Ave, Los Angeles, CA 90029<br />
+            <a href="tel:+13236653703">(323) 665-3703</a> ·
+            <a href="mailto:ukrainianculturecenterla@gmail.com">ukrainianculturecenterla@gmail.com</a>
+          </address>
+        </div>
+
+        <div class="footer-links-col">
+          <h3 class="footer-col-heading" id="footer-nav-heading"></h3>
+          <ul class="footer-list">
+            <li><a href="#events" data-nav="events"></a></li>
+            <li><a href="#visit-rent" data-nav="visitRent"></a></li>
+            <li><a href="#community" data-nav="community"></a></li>
+            <li><a href="#involved" data-nav="involved"></a></li>
+            <li><a href="#about" data-nav="about"></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-actions-col">
+          <h3 class="footer-col-heading" id="footer-actions-heading"></h3>
+          <ul class="footer-list" id="footer-actions-list"></ul>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <p class="footer-legal-text" id="footer-legal-text"></p>
+        <div class="footer-legal-links">
+          <button type="button" id="footer-privacy-btn"></button>
+          <button type="button" id="footer-terms-btn"></button>
+          <span class="tabular" id="footer-copyright"></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/ucc-data.js"></script>
+  <script src="assets/js/ucc-modals.js"></script>
+  <script>
+    (function () {
+      const state = {
+        lang: "en",
+        filter: "all",
+        rentalTab: "events"
+      };
+
+      const EXTRA = {
+        en: {
+          skip: "Skip to main content",
+          colophon: ["4315 Melrose Ave", "Est. 1944", "Historic 1924 Landmark"],
+          heroCaption: "Main Hall beneath the 1924 cobalt-and-gold vaulted dome",
+          civicDetail: "Community signatures support the February 2027 California State proclamation honoring Ukrainian civic resilience. Petition expires Feb 28, 2027.",
+          civicCta: "View Feb 21 Commemoration",
+          scheduleCount: (n) => n === 1 ? "1 public program" : `${n} public programs`,
+          scheduleNote: "All public programs include verified parking guidance and language notes.",
+          archiveToast: "Board Preview: Opens the searchable 1944–2027 UCC Event Archive & Full Calendar.",
+          promoPrefix: "Code",
+          promoCopied: (code) => `Copied exclusive code ${code} (20% off) to clipboard`,
+          specs: [
+            { val: "~5,000 sq ft", label: "Vaulted Main Hall" },
+            { val: "21 ft", label: "Stage Proscenium" },
+            { val: "1924", label: "Historic Landmark" },
+            { val: "ADA", label: "Accessible Entrances & Alley Load-In" }
+          ],
+          plateMain: "Main Hall looking toward the sunlit arched windows",
+          plateBalcony: "Balcony overview configured for banquet & film screenings",
+          plateExterior: "4315 Melrose Ave historic East Hollywood facade",
+          rentalConfidential: "Confidential internal calendar — no date held until written Board confirmation.",
+          resourcesHeading: "Verified Newcomer & Community Resources",
+          resourcesCadence: "Reviewed every 90 days · No personal data required",
+          entities: [
+            {
+              code: "501(c)(3) · Public Charity",
+              gold: false,
+              name: "Ukrainian Culture Center Foundation, Inc.",
+              copy: "Funds charitable cultural programming, youth arts education, Holodomor teacher grants, and humanitarian community initiatives.",
+              tax: "Tax-deductible to the fullest extent of the law.",
+              cta: "Give to the 501(c)(3) Foundation"
+            },
+            {
+              code: "501(c)(4) · Mutual-Benefit Nonprofit",
+              gold: true,
+              name: "Ukrainian Culture Center (YKO)",
+              copy: "Preserves our 1924 Melrose Avenue landmark building (HVAC, hall restoration, daily operations) and civic advocacy via Givebutter.",
+              tax: "Not tax-deductible as a charitable contribution.",
+              cta: "Support the 1924 Building (Givebutter)"
+            }
+          ],
+          visitFacts: [
+            { label: "Address", val: "4315 Melrose Ave\nLos Angeles, CA 90029" },
+            { label: "Telephone & Office", val: "(323) 665-3703\nukrainianculturecenterla@gmail.com" },
+            { label: "Transit & Parking", val: "East of US-101 at Heliotrope Dr.\nWeekend LACC garage posted per event." }
+          ],
+          nlEmailLabel: "Email address",
+          nlLangLabel: "Preferred dispatch language",
+          nlDisclaimer: "Delivered via Constant Contact. Unsubscribe anytime. Subscribing to announcements does not create or renew UCC voting membership.",
+          footerNavHeading: "Explore",
+          footerActionsHeading: "Direct Services",
+          footerActions: [
+            { label: "Donate (501(c)(3) / 501(c)(4))", action: () => window.UCC_MODALS.openDonate() },
+            { label: "Membership Application", action: () => window.UCC_MODALS.openMembership() },
+            { label: "Volunteer Shifts", action: () => window.UCC_MODALS.openVolunteer() },
+            { label: "Hall & Film Rental Inquiry", action: () => window.UCC_MODALS.openRental(state.rentalTab, state.lang) }
+          ],
+          copyright: "© 1944–2027 UCC Los Angeles",
+          privacyToast: "Privacy Policy: UCC never sells member data; volunteer & newcomer inquiries remain strictly private.",
+          termsToast: "Terms of Use: Official informational portal for Ukrainian Culture Center, Inc. (Los Angeles).",
+          months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+        },
+        uk: {
+          skip: "Перейти до основного вмісту",
+          colophon: ["4315 Melrose Ave", "Засновано у 1944 р.", "Історична пам’ятка 1924 р."],
+          heroCaption: "Головна зала під блакитно-золотим склепінням 1924 року",
+          civicDetail: "Підписи громади підтримують проголошення лютого 2027 року в Каліфорнії Місяцем української незламності. Збір триває до 28 лютого 2027 р.",
+          civicCta: "Подія 21 лютого",
+          scheduleCount: (n) => n === 1 ? "1 відкрита подія" : `${n} відкриті події`,
+          scheduleNote: "Кожна відкрита подія містить перевірені інструкції щодо паркування та мови заходу.",
+          archiveToast: "Демо для Управи: відкриває архів подій УКО 1944–2027 та повний календар.",
+          promoPrefix: "Код",
+          promoCopied: (code) => `Промокод ${code} (знижка 20%) скопійовано`,
+          specs: [
+            { val: "~5 000 кв. футів", label: "Головна зала зі склепінням" },
+            { val: "21 фут", label: "Портал сцени" },
+            { val: "1924", label: "Історична архітектура" },
+            { val: "ADA", label: "Доступні входи та заїзд за сцену" }
+          ],
+          plateMain: "Головна зала з видом на аркові вікна",
+          plateBalcony: "Вигляд із балкона під час бенкетів і кінопоказів",
+          plateExterior: "Історичний фасад на 4315 Melrose Ave",
+          rentalConfidential: "Внутрішній календар конфіденційний — дата закріплюється лише після письмового підтвердження Управи.",
+          resourcesHeading: "Перевірена допомога новоприбулим і громаді",
+          resourcesCadence: "Перевіряється кожні 90 днів · Без збору персональних даних",
+          entities: [
+            {
+              code: "501(c)(3) · Благодійна фундація",
+              gold: false,
+              name: "Ukrainian Culture Center Foundation, Inc.",
+              copy: "Фінансує благодійні культурні програми, молодіжну мистецьку освіту, гранти для вчителів про Голодомор та гуманітарні ініціативи.",
+              tax: "Внески підлягають податковому вирахуванню згідно із законодавством США.",
+              cta: "Підтримати Фундацію 501(c)(3)"
+            },
+            {
+              code: "501(c)(4) · Громадська установа",
+              gold: true,
+              name: "Український культурний осередок (УКО)",
+              copy: "Забезпечує збереження історичної будівлі 1924 року на Melrose Ave (ремонт, комунальні системи, утримання зали) та громадську діяльність через Givebutter.",
+              tax: "Не є благодійним податковим вирахуванням.",
+              cta: "Підтримати будівлю (Givebutter)"
+            }
+          ],
+          visitFacts: [
+            { label: "Адреса", val: "4315 Melrose Ave\nLos Angeles, CA 90029" },
+            { label: "Телефон і пошта", val: "(323) 665-3703\nukrainianculturecenterla@gmail.com" },
+            { label: "Доїзд і паркування", val: "Поруч із US-101 та Heliotrope Dr.\nУ вихідні — паркінг LACC згідно з подією." }
+          ],
+          nlEmailLabel: "Електронна пошта",
+          nlLangLabel: "Бажана мова розсилки",
+          nlDisclaimer: "Розсилка через Constant Contact. Відписатися можна будь-коли. Підписка на анонси не оформлює та не продовжує членство в УКО.",
+          footerNavHeading: "Розділи",
+          footerActionsHeading: "Швидкі дії",
+          footerActions: [
+            { label: "Підтримати (501(c)(3) / 501(c)(4))", action: () => window.UCC_MODALS.openDonate() },
+            { label: "Заява на членство", action: () => window.UCC_MODALS.openMembership() },
+            { label: "Волонтерські зміни", action: () => window.UCC_MODALS.openVolunteer() },
+            { label: "Запит на оренду зали й кінозйомку", action: () => window.UCC_MODALS.openRental(state.rentalTab, state.lang) }
+          ],
+          copyright: "© 1944–2027 УКО Лос-Анджелес",
+          privacyToast: "Політика конфіденційності: УКО не передає дані членів, волонтерів чи новоприбулих третім сторонам.",
+          termsToast: "Умови користування: офіційний інформаційний портал Ukrainian Culture Center, Inc. (Лос-Анджелес).",
+          months: ["Січ", "Лют", "Бер", "Кві", "Тра", "Чер", "Лип", "Сер", "Вер", "Жов", "Лис", "Гру"]
+        },
+        es: {
+          skip: "Ir al contenido principal",
+          colophon: ["4315 Melrose Ave", "Est. 1944", "Edificio Histórico de 1924"],
+          heroCaption: "Salón Principal bajo la cúpula azul cobalto y oro de 1924",
+          civicDetail: "Las firmas comunitarias respaldan la proclamación de febrero de 2027 en California como Mes de la Resiliencia Ucraniana. Vigente hasta el 28 de feb de 2027.",
+          civicCta: "Ver conmemoración del 21 feb",
+          scheduleCount: (n) => n === 1 ? "1 programa público" : `${n} programas públicos`,
+          scheduleNote: "Todos los eventos públicos incluyen guía verificada de estacionamiento e idioma.",
+          archiveToast: "Vista previa para la Junta: abre el archivo histórico 1944–2027 y el calendario completo.",
+          promoPrefix: "Código",
+          promoCopied: (code) => `Código exclusivo ${code} (20% de descuento) copiado`,
+          specs: [
+            { val: "~5,000 sq ft", label: "Salón Principal Abovedado" },
+            { val: "21 pies", label: "Escenario con Proscenio" },
+            { val: "1924", label: "Arquitectura Histórica" },
+            { val: "ADA", label: "Accesos ADA y Carga Trasera" }
+          ],
+          plateMain: "Salón Principal con ventanales históricos en arco",
+          plateBalcony: "Vista desde el balcón para banquetes y proyecciones",
+          plateExterior: "Fachada histórica en 4315 Melrose Ave, East Hollywood",
+          rentalConfidential: "Calendario interno confidencial: ninguna fecha queda reservada sin confirmación escrita de la Junta.",
+          resourcesHeading: "Recursos Comunitarios Verificados",
+          resourcesCadence: "Revisados cada 90 días · Sin registro de datos personales",
+          entities: [
+            {
+              code: "501(c)(3) · Fundación Benéfica",
+              gold: false,
+              name: "Ukrainian Culture Center Foundation, Inc.",
+              copy: "Financia programas culturales benéficos, educación artística juvenil, subvenciones docentes sobre el Holodomor y ayuda comunitaria.",
+              tax: "Deducible de impuestos en la medida permitida por la ley.",
+              cta: "Donar a la Fundación 501(c)(3)"
+            },
+            {
+              code: "501(c)(4) · Corporación sin Fines de Lucro",
+              gold: true,
+              name: "Ukrainian Culture Center (YKO)",
+              copy: "Mantiene nuestro edificio histórico de 1924 en Melrose Avenue (climatización, conservación del salón, operación diaria) vía Givebutter.",
+              tax: "No deducible de impuestos como donación benéfica.",
+              cta: "Apoyar el Edificio (Givebutter)"
+            }
+          ],
+          visitFacts: [
+            { label: "Dirección", val: "4315 Melrose Ave\nLos Angeles, CA 90029" },
+            { label: "Teléfono y Correo", val: "(323) 665-3703\nukrainianculturecenterla@gmail.com" },
+            { label: "Acceso y Estacionamiento", val: "Al este de la US-101 y Heliotrope Dr.\nGaraje LACC en eventos de fin de semana." }
+          ],
+          nlEmailLabel: "Correo electrónico",
+          nlLangLabel: "Idioma preferido del boletín",
+          nlDisclaimer: "Enviado mediante Constant Contact. Puede cancelar en cualquier momento. Suscribirse al boletín es independiente de la membresía.",
+          footerNavHeading: "Explorar",
+          footerActionsHeading: "Servicios Directos",
+          footerActions: [
+            { label: "Donar (501(c)(3) / 501(c)(4))", action: () => window.UCC_MODALS.openDonate() },
+            { label: "Solicitud de Membresía", action: () => window.UCC_MODALS.openMembership() },
+            { label: "Turnos de Voluntariado", action: () => window.UCC_MODALS.openVolunteer() },
+            { label: "Solicitud de Alquiler y Filmación", action: () => window.UCC_MODALS.openRental(state.rentalTab, state.lang) }
+          ],
+          copyright: "© 1944–2027 UCC Los Ángeles",
+          privacyToast: "Política de Privacidad: UCC nunca vende datos personales; las solicitudes comunitarias permanecen privadas.",
+          termsToast: "Términos de Uso: portal informativo oficial de Ukrainian Culture Center, Inc. (Los Ángeles).",
+          months: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
+        }
+      };
+
+      const ICONS = {
+        pin: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+        globe: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+        arrow: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+        check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+        shield: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+        membership: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M7 10h4"/><path d="M7 14h10"/></svg>',
+        volunteer: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+        donate: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>'
+      };
+
+      function parseIsoDate(iso, lang) {
+        const parts = iso.split("-").map(Number);
+        const year = parts[0];
+        const monthIndex = (parts[1] || 1) - 1;
+        const day = String(parts[2] || 1).padStart(2, "0");
+        const month = EXTRA[lang].months[monthIndex] || "";
+        return { day, monthYear: `${month} ${year}` };
+      }
+
+      function renderEvents() {
+        const lang = state.lang;
+        const t = window.UCC_DATA.i18n[lang];
+        const ex = EXTRA[lang];
+
+        const filtersEl = document.getElementById("event-filters");
+        const filterOrder = ["all", "musicFilm", "community", "members"];
+        filtersEl.innerHTML = filterOrder.map((key) => `
+          <button type="button" class="filter-tab" role="tab" data-filter="${key}" aria-selected="${state.filter === key}">
+            ${t.filters[key]}
+          </button>
+        `).join("");
+
+        filtersEl.querySelectorAll(".filter-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.filter = btn.dataset.filter;
+            renderEvents();
+          });
+        });
+
+        const visible = window.UCC_DATA.events.filter((ev) => state.filter === "all" || ev.category === state.filter);
+        document.getElementById("schedule-count").textContent = ex.scheduleCount(visible.length);
+
+        const listEl = document.getElementById("season-list");
+        listEl.innerHTML = visible.map((ev) => {
+          const d = ev[lang] || ev.en;
+          const dateParts = parseIsoDate(ev.dateIso, lang);
+          const promoHtml = ev.promoCode
+            ? `<button type="button" class="promo-chip tabular" data-copy-code="${ev.promoCode}">${ex.promoPrefix}: ${ev.promoCode}</button>`
+            : "";
+
+          return `
+            <li class="season-row">
+              <div class="season-date tabular">
+                <span class="season-day-num">${dateParts.day}</span>
+                <span class="season-month-yr">${dateParts.monthYear}</span>
+                <span class="season-time">${d.date}</span>
+              </div>
+              <div class="season-thumb">
+                <img src="${ev.img}" alt="${d.title}" loading="eager" />
+              </div>
+              <div class="season-body">
+                <div class="season-meta-line">
+                  <span class="season-designation">${d.badge}</span>
+                  ${promoHtml}
+                </div>
+                <button type="button" class="season-title-btn" data-open-event="${ev.id}">${d.title}</button>
+                <p class="season-venue">${ICONS.pin}<span>${d.venue}</span></p>
+                <p class="season-summary">${d.summary}</p>
+                <p class="season-audience">${ICONS.globe}<span>${d.audience}</span></p>
+              </div>
+              <div class="season-action">
+                <button type="button" class="btn btn-outline" data-open-event="${ev.id}">
+                  <span>${d.cta}</span>
+                  ${ICONS.arrow}
+                </button>
+              </div>
+            </li>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll("[data-open-event]").forEach((el) => {
+          el.addEventListener("click", () => {
+            window.UCC_MODALS.openEvent(el.dataset.openEvent, state.lang);
+          });
+        });
+
+        listEl.querySelectorAll("[data-copy-code]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const code = btn.dataset.copyCode;
+            if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+            window.UCC_MODALS.toast(ex.promoCopied(code));
+          });
+        });
+      }
+
+      function renderRentals() {
+        const lang = state.lang;
+        const t = window.UCC_DATA.i18n[lang];
+        const ex = EXTRA[lang];
+        const tabKeys = ["events", "film", "nonprofit"];
+
+        const tabsEl = document.getElementById("rental-tabs");
+        tabsEl.innerHTML = tabKeys.map((key) => `
+          <button type="button" class="rental-tab" role="tab" data-rental-tab="${key}" aria-selected="${state.rentalTab === key}">
+            ${t.rentalTabs[key].label}
+          </button>
+        `).join("");
+
+        tabsEl.querySelectorAll(".rental-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.rentalTab = btn.dataset.rentalTab;
+            renderRentals();
+          });
+        });
+
+        const active = t.rentalTabs[state.rentalTab] || t.rentalTabs.events;
+        const panelEl = document.getElementById("rental-panel");
+        panelEl.innerHTML = `
+          <div class="rental-rate-row">
+            <h3 class="rental-track-title">${active.label}</h3>
+            <span class="rental-price tabular">${active.price}</span>
+          </div>
+          <p class="rental-summary">${active.summary}</p>
+          <ul class="rental-bullets">
+            ${active.bullets.map((b) => `<li>${ICONS.check}<span>${b}</span></li>`).join("")}
+          </ul>
+          <div class="rental-cta-row">
+            <button type="button" class="btn btn-primary" id="open-rental-cta">
+              <span>${t.sections.rentCta}</span>
+              ${ICONS.arrow}
+            </button>
+            <p class="rental-confidential">${ex.rentalConfidential}</p>
+          </div>
+        `;
+
+        document.getElementById("open-rental-cta").addEventListener("click", () => {
+          window.UCC_MODALS.openRental(state.rentalTab, state.lang);
+        });
+      }
+
+      function renderPage() {
+        const lang = state.lang;
+        const t = window.UCC_DATA.i18n[lang];
+        const ex = EXTRA[lang];
+
+        window.UCC_LANG = lang;
+        document.documentElement.lang = lang;
+
+        // Skip link & Civic notice bar
+        document.getElementById("skip-link").textContent = ex.skip;
+        document.getElementById("alert-text").textContent = t.alertText;
+        document.getElementById("alert-action-label").textContent = t.alertAction;
+        document.getElementById("civic-detail-copy").textContent = ex.civicDetail;
+        document.getElementById("civic-detail-cta").textContent = ex.civicCta;
+
+        // Masthead
+        document.getElementById("brand-name").textContent = t.brandName;
+        document.getElementById("brand-city").textContent = t.brandCity;
+        document.querySelectorAll("[data-nav]").forEach((link) => {
+          link.textContent = t.nav[link.dataset.nav];
+        });
+        document.getElementById("header-donate-btn").textContent = t.nav.donate;
+        document.getElementById("mobile-donate-btn").textContent = t.nav.donate;
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+        });
+
+        // Hero
+        document.getElementById("hero-title").textContent = t.hero.titleHeritage;
+        document.getElementById("hero-sub").textContent = t.hero.subHeritage;
+        document.getElementById("hero-cta-events").textContent = t.hero.ctaEvents;
+        document.getElementById("hero-cta-rent").textContent = t.hero.ctaRent;
+        document.getElementById("hero-caption").textContent = ex.heroCaption;
+        document.getElementById("hero-colophon").innerHTML = ex.colophon
+          .map((item, i) => `${i > 0 ? '<span class="hero-colophon-dot" aria-hidden="true"></span>' : ""}<span class="hero-colophon-item">${item}</span>`)
+          .join("");
+
+        // Season Schedule
+        document.getElementById("events-heading").textContent = t.sections.eventsTitle;
+        document.getElementById("events-sub").textContent = t.sections.eventsSub;
+        document.getElementById("schedule-note").textContent = ex.scheduleNote;
+        document.getElementById("view-all-events-label").textContent = t.sections.viewAllEvents;
+        renderEvents();
+
+        // Venue Showcase
+        document.getElementById("rent-heading").textContent = t.sections.rentTitle;
+        document.getElementById("rent-sub").textContent = t.sections.rentSub;
+        document.getElementById("venue-specs-strip").innerHTML = ex.specs.map((s) => `
+          <div class="venue-spec-cell">
+            <span class="venue-spec-val">${s.val}</span>
+            <span class="venue-spec-label">${s.label}</span>
+          </div>
+        `).join("");
+        document.getElementById("plate-cap-main").textContent = ex.plateMain;
+        document.getElementById("plate-cap-balcony").textContent = ex.plateBalcony;
+        document.getElementById("plate-cap-exterior").textContent = ex.plateExterior;
+        renderRentals();
+
+        // Resident Organizations & Newcomer Support
+        document.getElementById("community-heading").textContent = t.sections.communityTitle;
+        document.getElementById("community-sub").textContent = t.sections.communitySub;
+        document.getElementById("residents-grid").innerHTML = t.residents.map((r) => `
+          <article class="resident-plate">
+            <div class="resident-photo">
+              <img src="${r.img}" alt="${r.name}" loading="eager" />
+            </div>
+            <h3 class="resident-name">${r.name}</h3>
+            <p class="resident-role">${r.role}</p>
+            <p class="resident-desc">${r.desc}</p>
+          </article>
+        `).join("");
+
+        document.getElementById("resources-heading").textContent = ex.resourcesHeading;
+        document.getElementById("resources-cadence").innerHTML = `${ICONS.shield}<span>${ex.resourcesCadence}</span>`;
+        document.getElementById("resources-index").innerHTML = t.resources.map((res, idx) => `
+          <li class="resource-row">
+            <span class="resource-num tabular">0${idx + 1}</span>
+            <div>
+              <h4 class="resource-title">${res.title}</h4>
+              <p class="resource-org">${res.org}</p>
+            </div>
+            <p class="resource-desc">${res.desc}</p>
+          </li>
+        `).join("");
+
+        // Get Involved & Dual-Entity Giving
+        document.getElementById("involved-heading").textContent = t.sections.involvedTitle;
+        document.getElementById("involved-sub").textContent = t.sections.involvedSub;
+        document.getElementById("involved-strip").innerHTML = t.involvedCards.map((c) => `
+          <article class="involved-col">
+            <div>
+              <div class="involved-icon">${ICONS[c.id] || ""}</div>
+              <h3 class="involved-title">${c.title}</h3>
+              <p class="involved-desc">${c.desc}</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-outline" data-involved="${c.id}">
+                <span>${c.cta}</span>
+                ${ICONS.arrow}
+              </button>
+            </div>
+          </article>
+        `).join("");
+
+        document.querySelectorAll("[data-involved]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.involved;
+            if (id === "membership") window.UCC_MODALS.openMembership();
+            else if (id === "volunteer") window.UCC_MODALS.openVolunteer();
+            else if (id === "donate") window.UCC_MODALS.openDonate();
+          });
+        });
+
+        document.getElementById("donate-heading").textContent = t.sections.donateTitle;
+        document.getElementById("donate-sub").textContent = t.sections.donateSub;
+        document.getElementById("dual-entity-grid").innerHTML = ex.entities.map((ent) => `
+          <div class="entity-pane">
+            <div>
+              <span class="entity-code ${ent.gold ? "entity-code--yellow" : ""}">${ent.code}</span>
+              <h4 class="entity-name">${ent.name}</h4>
+              <p class="entity-copy">${ent.copy}</p>
+              <p class="entity-tax-note">${ent.tax}</p>
+            </div>
+            <div>
+              <button type="button" class="btn ${ent.gold ? "btn-yellow" : "btn-primary"}" data-open-donate>
+                <span>${ent.cta}</span>
+                ${ICONS.arrow}
+              </button>
+            </div>
+          </div>
+        `).join("");
+
+        document.querySelectorAll("[data-open-donate]").forEach((btn) => {
+          btn.addEventListener("click", () => window.UCC_MODALS.openDonate());
+        });
+
+        // Leadership, Visit & Newsletter
+        document.getElementById("leadership-heading").textContent = t.boardPreview.title;
+        document.getElementById("leadership-desc").textContent = t.boardPreview.desc;
+        document.getElementById("visit-title").textContent = t.sections.visitTitle;
+        document.getElementById("visit-sub").textContent = t.sections.visitSub;
+        document.getElementById("visit-facts").innerHTML = ex.visitFacts.map((f) => `
+          <div>
+            <span class="visit-fact-label">${f.label}</span>
+            <span class="visit-fact-value">${f.val.replace(/\n/g, "<br />")}</span>
+          </div>
+        `).join("");
+
+        document.getElementById("newsletter-heading").textContent = t.sections.newsletterTitle;
+        document.getElementById("newsletter-sub").textContent = t.sections.newsletterSub;
+        document.getElementById("nl-email-label").textContent = ex.nlEmailLabel;
+        document.getElementById("nl-email").placeholder = t.sections.newsletterPlaceholder;
+        document.getElementById("nl-lang-label").textContent = ex.nlLangLabel;
+        document.getElementById("nl-lang").value = lang;
+        document.getElementById("nl-submit-btn").textContent = t.sections.newsletterBtn;
+        document.getElementById("nl-disclaimer").textContent = ex.nlDisclaimer;
+
+        // Footer
+        document.getElementById("footer-brand-name").textContent = t.brandName;
+        document.getElementById("footer-brand-sub").textContent = t.brandSub;
+        document.getElementById("footer-nav-heading").textContent = ex.footerNavHeading;
+        document.getElementById("footer-actions-heading").textContent = ex.footerActionsHeading;
+
+        const footerActionsEl = document.getElementById("footer-actions-list");
+        footerActionsEl.innerHTML = ex.footerActions
+          .map((item, idx) => `<li><button type="button" data-footer-action="${idx}">${item.label}</button></li>`)
+          .join("");
+        footerActionsEl.querySelectorAll("[data-footer-action]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const item = ex.footerActions[Number(btn.dataset.footerAction)];
+            if (item) item.action();
+          });
+        });
+
+        document.getElementById("footer-legal-text").textContent = t.footer.legal;
+        document.getElementById("footer-privacy-btn").textContent = t.footer.privacy;
+        document.getElementById("footer-terms-btn").textContent = t.footer.terms;
+        document.getElementById("footer-copyright").textContent = ex.copyright;
+      }
+
+      function setLang(nextLang) {
+        if (!window.UCC_DATA.i18n[nextLang]) return;
+        const y = window.scrollY;
+        state.lang = nextLang;
+        renderPage();
+        window.scrollTo(0, y);
+      }
+
+      function setMobileMenu(open) {
+        const drawer = document.getElementById("mobile-drawer");
+        const toggle = document.getElementById("mobile-toggle");
+        const iconMenu = document.getElementById("icon-menu");
+        const iconClose = document.getElementById("icon-close");
+        drawer.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        iconMenu.hidden = open;
+        iconClose.hidden = !open;
+      }
+
+      // Wire static listeners once
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setLang(btn.dataset.lang));
+      });
+
+      document.getElementById("header-donate-btn").addEventListener("click", () => {
+        window.UCC_MODALS.openDonate();
+      });
+
+      document.getElementById("mobile-donate-btn").addEventListener("click", () => {
+        setMobileMenu(false);
+        window.UCC_MODALS.openDonate();
+      });
+
+      document.getElementById("mobile-toggle").addEventListener("click", () => {
+        const isOpen = document.getElementById("mobile-drawer").classList.contains("open");
+        setMobileMenu(!isOpen);
+      });
+
+      document.querySelectorAll("#mobile-drawer a").forEach((link) => {
+        link.addEventListener("click", () => setMobileMenu(false));
+      });
+
+      document.getElementById("civic-dismiss").addEventListener("click", () => {
+        document.getElementById("civic-bar").hidden = true;
+      });
+
+      document.getElementById("alert-action").addEventListener("click", () => {
+        const detail = document.getElementById("civic-detail");
+        const expanded = detail.hidden;
+        detail.hidden = !expanded;
+        document.getElementById("alert-action").setAttribute("aria-expanded", String(expanded));
+      });
+
+      document.getElementById("civic-detail-cta").addEventListener("click", () => {
+        window.UCC_MODALS.openEvent("war-commemoration-2027", state.lang);
+      });
+
+      document.getElementById("view-all-events-btn").addEventListener("click", () => {
+        window.UCC_MODALS.toast(EXTRA[state.lang].archiveToast);
+      });
+
+      document.getElementById("newsletter-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const emailInput = document.getElementById("nl-email");
+        const feedback = document.getElementById("nl-feedback");
+        const msg = window.UCC_DATA.i18n[state.lang].sections.newsletterOk;
+        feedback.textContent = msg;
+        feedback.hidden = false;
+        window.UCC_MODALS.toast(msg);
+        emailInput.value = "";
+      });
+
+      document.getElementById("footer-privacy-btn").addEventListener("click", () => {
+        window.UCC_MODALS.toast(EXTRA[state.lang].privacyToast);
+      });
+
+      document.getElementById("footer-terms-btn").addEventListener("click", () => {
+        window.UCC_MODALS.toast(EXTRA[state.lang].termsToast);
+      });
+
+      // Presenter Shell Listener
+      window.addEventListener("message", (event) => {
+        const data = event.data;
+        if (!data || typeof data !== "object") return;
+        if (data.type === "setLang" && data.lang) {
+          setLang(data.lang);
+        } else if (data.type === "openModal" && data.modal) {
+          const m = data.modal;
+          if (m === "donate") window.UCC_MODALS.openDonate();
+          else if (m === "membership") window.UCC_MODALS.openMembership();
+          else if (m === "volunteer") window.UCC_MODALS.openVolunteer(data.id);
+          else if (m === "rental") window.UCC_MODALS.openRental(data.rentalType || state.rentalTab, state.lang);
+          else if (m === "event") window.UCC_MODALS.openEvent(data.id || "nsou-soraya-2027", state.lang);
+          else if (m === "close") window.UCC_MODALS.close();
+        }
+      });
+
+      // Initial render
+      renderPage();
+    })();
+  </script>
+</body>
+</html>

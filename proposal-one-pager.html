@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UCC Los Angeles — One-Page Website Redesign Proposal (Dec 14, 2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: letter portrait; margin: 0.28in 0.42in; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 28px 20px; background: #eef2f7;
+      font-family: 'Inter', system-ui, sans-serif; color: #10243e;
+      line-height: 1.45; font-size: 13px;
+    }
+    .sheet {
+      max-width: 820px; margin: 0 auto; background: #ffffff;
+      padding: 34px 38px; border: 1px solid #d7e0ec;
+    }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 9.8px; line-height: 1.32; }
+      .sheet { border: none; padding: 0; max-width: 100%; }
+      .no-print { display: none !important; }
+      .flag-bar { height: 5px; margin-bottom: 8px; }
+      .header { padding-bottom: 8px; margin-bottom: 10px; }
+      h1 { font-size: 1.48rem; }
+      h2 { font-size: 1.12rem; margin: 9px 0 4px; padding-bottom: 2px; }
+      .steps-grid { gap: 7px; margin: 5px 0 8px; }
+      .step-box { padding: 7px 9px; }
+      th, td { padding: 4px 6px; }
+      .hub-list li { padding: 2.5px 0; }
+      .decision-box { padding: 7px 10px; margin-top: 7px; }
+    }
+    .flag-bar {
+      height: 6px; width: 100%; display: flex; margin-bottom: 14px; border-radius: 2px; overflow: hidden;
+    }
+    .flag-bar .ua-blue { flex: 1; background: #0057B7; }
+    .flag-bar .ua-yellow { flex: 1; background: #FFD700; }
+    .header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 14px; border-bottom: 2px solid #0057B7;
+      margin-bottom: 16px;
+    }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .header-left img { width: 42px; height: 42px; object-fit: contain; }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem; line-height: 1.08; margin: 0; color: #0b2545;
+    }
+    .subtitle { font-size: 0.86rem; color: #445975; margin-top: 3px; }
+    .date-box { text-align: right; font-size: 0.82rem; color: #445975; }
+    .date-box strong { color: #0b2545; display: block; }
+
+    h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem; color: #0b2545; margin: 14px 0 6px;
+      border-bottom: 1px solid #dce4ef; padding-bottom: 3px;
+    }
+    p { margin: 0 0 8px; }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 8px 0 12px;
+    }
+    .step-box {
+      background: #f6f8fc; border: 1px solid #dce4ef; padding: 10px 12px; border-radius: 6px;
+    }
+    .step-box strong { display: block; color: #0b2545; margin-bottom: 4px; font-size: 0.92rem; }
+    table {
+      width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 0.9em;
+    }
+    th, td {
+      text-align: left; padding: 6px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top;
+    }
+    th { background: #0b2545; color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #fafbfd; }
+    .two-col { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px; margin-top: 8px; }
+    .hub-list { list-style: none; padding: 0; margin: 4px 0 0; }
+    .hub-list li {
+      padding: 4px 0; border-bottom: 1px dotted #d7e0ec; font-size: 0.92em;
+    }
+    .hub-list li strong { color: #0b2545; }
+    .decision-box {
+      background: #fffaf0; border: 1px solid #e0c47e; padding: 10px 14px;
+      border-radius: 6px; margin-top: 10px;
+    }
+    .decision-box strong { color: #0b2545; }
+    .print-bar {
+      max-width: 820px; margin: 0 auto 14px; display: flex; justify-content: flex-end; gap: 10px;
+    }
+    .btn {
+      background: #0b2545; color: #fff; border: none; padding: 8px 16px;
+      border-radius: 6px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+    }
+    @media (max-width: 700px) {
+      .steps-grid, .two-col { grid-template-columns: 1fr; }
+      .sheet { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar no-print">
+    <button class="btn" onclick="window.print()">Print / Save as 1-Page PDF</button>
+  </div>
+  <article class="sheet">
+    <div class="flag-bar"><span class="ua-blue"></span><span class="ua-yellow"></span></div>
+    <div class="header">
+      <div class="header-left">
+        <img src="assets/img/ucc-crest.png" alt="UCC Crest" />
+        <div>
+          <h1>Ukrainian Culture Center Los Angeles — Website Redesign Proposal</h1>
+          <div class="subtitle">Pragmatic Action Plan, Platform Options, Structure & Feature-to-Need Summary</div>
+        </div>
+      </div>
+      <div class="date-box">
+        <strong>Board Meeting Brief</strong>
+        December 14, 2026<br/>4315 Melrose Ave, LA
+      </div>
+    </div>
+
+    <h2>1. What We Propose to Do Now — And Why</h2>
+    <p>Do <strong>not</strong> patch the 2019 WordPress theme in place, and do <strong>not</strong> commit to an outside agency before proving what a volunteer Board can run independently. Hall rentals generate <strong>92% of UCC’s operating revenue</strong> (and mid-2025 ICE raids cost ~$32k in cancelled Latino events), volunteer bandwidth is tight, and leadership rotates in <strong>May 2027</strong>.</p>
+    <div class="steps-grid">
+      <div class="step-box">
+        <strong>Week 1: Live Repairs & Custody</strong>
+        Fix 5 broken live items (empty /events/, missing newsletter form, “315 Melrose” typo, old 2024–25 UK/ES Board pages, unauthorized Euromaidan Press copy). Recover IONOS login; move backups to UCC-owned Drive.
+      </div>
+      <div class="step-box">
+        <strong>Weeks 1–2: Private Handover Test</strong>
+        Keep live site running. Test 2 private sandboxes (Fresh Protected WordPress vs. Squarespace + Weglot) with 2 Board editors using real tasks: post event ≤10m, edit parking ≤2m, flag UK/ES, cancel safely.
+      </div>
+      <div class="step-box">
+        <strong>Weeks 3–10: Build Winner & Cut Over</strong>
+        Build the approved visual direction (Option A, B, or C) on the platform that passed the test, wire 6 core automations, test with 5 community users (WCAG 2.2 AA), and hand over a 1-page President’s Guide.
+      </div>
+    </div>
+
+    <h2>2. Platform Options (Final Choice Conditional on the 20-Minute Handover Test)</h2>
+    <table>
+      <thead>
+        <tr><th style="width:24%;">Platform Option</th><th style="width:42%;">Core Strengths for UCC</th><th style="width:34%;">Tradeoffs & Est. 3-Year Cost</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>A. Fresh Protected WordPress</strong><br/><em>(Lead if caretaker named)</em></td>
+          <td>Native <code>contentOnly</code> layout locking (editors can’t break design); free <strong>Polylang</strong> (EN/UK/ES); single-entry Events form; clean 301 redirects for all 46 URLs.</td>
+          <td>Requires 1 named caretaker or managed WP host for updates/backups. <em>~$360–$1,440 / 3 yrs + setup.</em></td>
+        </tr>
+        <tr>
+          <td><strong>B. Squarespace + Weglot</strong><br/><em>(Best challenger — Taras’s idea)</em></td>
+          <td>Zero server/plugin maintenance; familiar UI; managed SSL/hosting/backups; impossible to crash via WP updates.</td>
+          <td>Test “Website Editor” role on new events; <strong>Weglot Business adds ~€290/yr (€870/3 yrs)</strong> for EN/UK/ES. <em>~$1,700–$2,100+ / 3 yrs.</em></td>
+        </tr>
+        <tr>
+          <td><strong>C. Wix</strong> <em>(Conditional fallback)</em></td>
+          <td>Built-in Wix Events translation workflow if multilingual event entry is the sticking point.</td>
+          <td>Verify Ukrainian labels, external ticket links, role permissions, and exit/export before choosing.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Streamlined 6-Hub Structure & Visual Directions (Review Live Mockups A, B & C)</h2>
+    <div class="two-col">
+      <div>
+        <p><strong>Consolidating 46 cluttered pages into 6 trilingual hubs (EN / УКР / ES) + persistent Donate button:</strong></p>
+        <ul class="hub-list">
+          <li><strong>Home:</strong> Daylight hall photo (replaces 23 MB / 6s video), expiring alert bar, Next 3 Public Events, Rent/Community/Join strip, Constant Contact signup.</li>
+          <li><strong>Events:</strong> Single-entry calendar, past archive, ticket links (Eventbrite/Waylight/Soraya <code>UCCLA20</code>), parking & subtitle guidance.</li>
+          <li><strong>Visit & Rent:</strong> Room galleries, 2026 Event ($3.7k–$4.2k) & Film/TV ($7.5k/day) specs, conditional inquiry form <em>(no public booking calendar)</em>.</li>
+          <li><strong>Community:</strong> Ridna Shkola, UAC, Chervona Kalyna + 90-day reviewed LA Know Your Rights & IRC/IILA newcomer resources.</li>
+          <li><strong>Get Involved:</strong> Online + corrected <code>4315 Melrose</code> Membership, reusable Volunteer Shift Hub, Constant Contact signup (kept separate from membership).</li>
+          <li><strong>About & Dual Donate:</strong> 1924/1944 history, unified 2025–27 Board, In Memoriam, and strict <strong>UCCF 501(c)(3)</strong> vs. <strong>UCC 501(c)(4)</strong> giving split.</li>
+        </ul>
+      </div>
+      <div>
+        <p><strong>Core Functionality → UCC Pain Point Solved:</strong></p>
+        <table>
+          <thead><tr><th>Feature</th><th>UCC Need Addressed</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Single-Entry Events + Privacy Switch</strong></td><td>Ends stale/empty pages; hides private holds (Jan 19 Soraya panel); human-approved correction checklist.</td></tr>
+            <tr><td><strong>Parking & Subtitle Tags</strong></td><td>Stops parking turnaways; welcomes non-Ukrainian LA guests & seniors.</td></tr>
+            <tr><td><strong>Conditional Rental Funnel (EN/ES)</strong></td><td>Grows 92% revenue base (Film/TV + private) while protecting confidential calendar.</td></tr>
+            <tr><td><strong>501(c)(3) vs. 501(c)(4) Split</strong></td><td>Eliminates IRS compliance risk between UCCF and UCC Givebutter (<code>7tIRvY</code>).</td></tr>
+            <tr><td><strong>Online Dues + Volunteer Shifts</strong></td><td>Fixes ~70/250 paid membership gap & ends ad-hoc Google Forms.</td></tr>
+            <tr><td><strong>Constant Contact + Safe Forms</strong></td><td>Closes ~80-member email gap; saves submissions privately before emailing.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="decision-box">
+      <strong>Board Approvals Requested Today (Dec 14):</strong> (1) Authorize the 5 Week-1 live fixes & IONOS access recovery; (2) Name 2 test editors (President + backup), rental contact, UK/ES reviewers & 2 custodians; (3) Pick a preferred visual direction from <strong>Mockups A (Civic Heritage), B (Modern LA Hub), or C (Warm Community)</strong> to guide the 2-week WordPress vs. Squarespace Handover Test.
+    </div>
+  </article>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UCC Los Angeles — Website Redesign Board Preview Kit (Dec 14, 2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bar-bg: #0a192f;
+      --bar-surface: #132847;
+      --bar-border: rgba(255, 255, 255, 0.14);
+      --bar-text: #f1f5fb;
+      --bar-muted: #9eb3cf;
+      --accent-gold: #FFD700;
+      --accent-blue: #0057B7;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #141e2e; color: var(--bar-text);
+    }
+    .shell {
+      display: flex; flex-direction: column; height: 100vh; width: 100vw;
+    }
+    .presenter-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 8px 12px;
+      background: var(--bar-bg);
+      border-bottom: 2px solid var(--accent-gold);
+      flex-wrap: wrap; z-index: 50;
+      transition: transform 0.25s ease, margin-top 0.25s ease;
+    }
+    .presenter-bar.hidden {
+      display: none;
+    }
+    .brand-pill {
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+    .brand-pill img {
+      width: 26px; height: 26px; object-fit: contain; border-radius: 4px; background: #fff; padding: 2px;
+    }
+    .brand-pill .title {
+      font-size: 0.78rem; font-weight: 700; color: #fff; line-height: 1.15;
+    }
+    .brand-pill .sub {
+      font-size: 0.68rem; color: var(--bar-muted);
+    }
+    .nav-tabs {
+      display: flex; align-items: center; gap: 3px;
+      background: var(--bar-surface); padding: 3px; border-radius: 8px;
+      border: 1px solid var(--bar-border);
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: none; background: transparent; color: var(--bar-muted);
+      padding: 6px 9px; border-radius: 6px; font-size: 0.74rem; font-weight: 600;
+      cursor: pointer; transition: background 0.16s ease, color 0.16s ease;
+      font-family: inherit; white-space: nowrap;
+    }
+    .tab-btn:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .tab-btn.active { background: #fff; color: #0a192f; }
+    .tab-btn.wireframe.active { background: var(--accent-gold); color: #0a192f; }
+
+    .controls {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .seg-group {
+      display: inline-flex; background: var(--bar-surface); padding: 3px;
+      border-radius: 8px; border: 1px solid var(--bar-border);
+    }
+    .seg-btn {
+      border: none; background: transparent; color: var(--bar-muted);
+      padding: 5px 9px; border-radius: 6px; font-size: 0.76rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .seg-btn:hover { color: #fff; }
+    .seg-btn.active { background: var(--accent-blue); color: #fff; }
+
+    .action-btn {
+      border: 1px solid var(--bar-border); background: var(--bar-surface); color: #fff;
+      padding: 6px 10px; border-radius: 7px; font-size: 0.76rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .action-btn:hover { background: #1e3a63; }
+    .action-btn.gold { background: var(--accent-gold); color: #0a192f; border-color: var(--accent-gold); }
+    .action-btn.gold:hover { background: #d5a12b; }
+
+    .stage {
+      flex: 1; display: flex; align-items: stretch; justify-content: center;
+      background: #141e2e; position: relative; overflow: hidden;
+      padding: 0; transition: padding 0.25s ease;
+    }
+    .stage.mobile-mode {
+      padding: 20px 16px;
+      background: radial-gradient(circle at top, #1d2d44, #0d1624);
+    }
+    .frame-wrap {
+      width: 100%; height: 100%; background: #fff;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.28s ease;
+      overflow: hidden; position: relative;
+    }
+    .stage.mobile-mode .frame-wrap {
+      width: 390px; max-width: 100%; height: 100%;
+      border-radius: 28px;
+      border: 8px solid #09111d;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    }
+    iframe {
+      width: 100%; height: 100%; border: none; display: block; background: #fff;
+    }
+
+    .restore-pill {
+      position: fixed; bottom: 16px; left: 16px; z-index: 90;
+      display: none; align-items: center; gap: 8px;
+      background: rgba(10, 25, 47, 0.92); color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+      backdrop-filter: blur(8px);
+    }
+    .restore-pill.visible { display: inline-flex; }
+
+    @media (max-width: 1120px) {
+      .brand-pill .sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="presenter-bar" id="presenter-bar">
+      <div class="brand-pill">
+        <img src="assets/img/ucc-crest.png" alt="UCC Crest" />
+        <div>
+          <div class="title">UCC Redesign · Board Preview Kit</div>
+          <div class="sub">Dec 14, 2026 · Click to compare directions live</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Design Directions">
+        <button class="tab-btn wireframe" data-src="wireframe.html">0. Paper Wireframe</button>
+        <button class="tab-btn active" data-src="option-a-heritage.html">A. Civic Heritage</button>
+        <button class="tab-btn" data-src="option-b-modern-la.html">B. Modern LA Hub</button>
+        <button class="tab-btn" data-src="option-c-community.html">C. Warm Community</button>
+        <button class="tab-btn" data-src="proposal-one-pager.html">1-Page Proposal</button>
+      </nav>
+
+      <div class="controls">
+        <div class="seg-group" aria-label="Language preview">
+          <button class="seg-btn active" data-lang="en">EN</button>
+          <button class="seg-btn" data-lang="uk">УКР</button>
+          <button class="seg-btn" data-lang="es">ES</button>
+        </div>
+
+        <div class="seg-group" aria-label="Viewport size">
+          <button class="seg-btn active" data-view="desktop" title="Desktop View">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            Desktop
+          </button>
+          <button class="seg-btn" data-view="mobile" title="Mobile 390px View">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            Mobile
+          </button>
+        </div>
+
+        <button class="action-btn" id="btn-demo-rental" title="Preview Conditional Rental Inquiry">Rental Demo</button>
+        <button class="action-btn gold" id="btn-demo-donate" title="Preview 501(c)(3) vs 501(c)(4) Donate">Donate Split</button>
+        <button class="action-btn" id="btn-hide-bar" title="Hide toolbar for full-screen Zoom presentation">Full Screen</button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <div class="frame-wrap">
+        <iframe id="preview-frame" src="option-a-heritage.html" title="UCC Website Preview"></iframe>
+      </div>
+    </main>
+  </div>
+
+  <button class="restore-pill" id="restore-pill">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+    Show Board Presenter Bar
+  </button>
+
+  <script>
+    const frame = document.getElementById("preview-frame");
+    const stage = document.getElementById("stage");
+    const bar = document.getElementById("presenter-bar");
+    const restorePill = document.getElementById("restore-pill");
+    let currentLang = "en";
+
+    function syncLangToFrame() {
+      try {
+        frame.contentWindow.postMessage({ type: "setLang", lang: currentLang }, "*");
+      } catch (e) {}
+    }
+
+    frame.addEventListener("load", () => {
+      setTimeout(syncLangToFrame, 80);
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        frame.src = btn.dataset.src;
+      });
+    });
+
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-lang]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentLang = btn.dataset.lang;
+        syncLangToFrame();
+      });
+    });
+
+    document.querySelectorAll("[data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-view]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        stage.classList.toggle("mobile-mode", btn.dataset.view === "mobile");
+      });
+    });
+
+    document.getElementById("btn-demo-rental").addEventListener("click", () => {
+      try { frame.contentWindow.postMessage({ type: "openModal", modal: "rental" }, "*"); } catch (e) {}
+    });
+    document.getElementById("btn-demo-donate").addEventListener("click", () => {
+      try { frame.contentWindow.postMessage({ type: "openModal", modal: "donate" }, "*"); } catch (e) {}
+    });
+
+    document.getElementById("btn-hide-bar").addEventListener("click", () => {
+      bar.classList.add("hidden");
+      restorePill.classList.add("visible");
+    });
+    restorePill.addEventListener("click", () => {
+      bar.classList.remove("hidden");
+      restorePill.classList.remove("visible");
+    });
+  </script>
+</body>
+</html>

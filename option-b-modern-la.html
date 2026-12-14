@@ -1,0 +1,2702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ukrainian Culture Center Los Angeles — Modern LA Cultural Hub</title>
+  <meta name="description" content="Culture, cinema, music, and gathering on Melrose Avenue. Experience Ukrainian arts or rent our landmark 1924 East Hollywood hall at 4315 Melrose Ave." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap&subset=cyrillic,cyrillic-ext,latin" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas-white: #FFFFFF;
+      --canvas-ice: #F3F7FD;
+      --brand-cobalt: #0057B7;
+      --brand-cobalt-hover: #004494;
+      --brand-ink: #0B1F3A;
+      --ink-muted: #3A4F6B;
+      --accent-gold: #FFD700;
+      --accent-gold-hover: #F7C600;
+      --border-line: #D8E3F2;
+
+      --font-display: 'Montserrat', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --max-w: 1240px;
+      --gutter: clamp(16px, 4vw, 40px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas-white);
+      color: var(--brand-ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background: var(--accent-gold);
+      color: var(--brand-ink);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--brand-cobalt);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: var(--brand-cobalt);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--brand-cobalt);
+      color: var(--canvas-white);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      z-index: 1000;
+    }
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    /* Crisp Architectural Ukrainian Flag Stripe */
+    .ua-flag-stripe {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 5px;
+      width: 100%;
+    }
+    .ua-flag-stripe .ua-blue {
+      background: var(--brand-cobalt);
+    }
+    .ua-flag-stripe .ua-yellow {
+      background: var(--accent-gold);
+    }
+
+    /* 1. Slim Dismissible Civic Banner */
+    .civic-banner {
+      background: var(--brand-ink);
+      color: var(--canvas-white);
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+    .civic-banner[hidden] {
+      display: none;
+    }
+    .civic-banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-block: 10px;
+    }
+    .civic-banner-copy {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .civic-banner-icon {
+      color: var(--accent-gold);
+      flex-shrink: 0;
+    }
+    .civic-banner-action {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent-gold);
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .civic-banner-action:hover {
+      color: var(--canvas-white);
+    }
+    .civic-banner-close {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--canvas-white);
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .civic-banner-close:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--canvas-white);
+    }
+
+    /* 2. Crisp Modern Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 76px;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--brand-ink);
+      min-width: 0;
+    }
+    .brand-crest {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--brand-ink);
+      letter-spacing: -0.015em;
+    }
+    .brand-city {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.8rem;
+      color: var(--brand-cobalt);
+      margin-top: 2px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .main-nav a {
+      color: var(--brand-ink);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding-block: 6px;
+      position: relative;
+      transition: color 0.16s ease;
+    }
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--brand-cobalt);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s ease;
+    }
+    .main-nav a:hover {
+      color: var(--brand-cobalt);
+    }
+    .main-nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--canvas-ice);
+      border: 1px solid var(--border-line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .lang-btn:hover {
+      color: var(--brand-ink);
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--brand-cobalt);
+      color: var(--canvas-white);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.2;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background: var(--brand-cobalt);
+      color: var(--canvas-white);
+      border-color: var(--brand-cobalt);
+    }
+    .btn-primary:hover {
+      background: var(--brand-cobalt-hover);
+      border-color: var(--brand-cobalt-hover);
+      color: var(--canvas-white);
+    }
+    .btn-gold {
+      background: var(--accent-gold);
+      color: var(--brand-ink);
+      border-color: var(--accent-gold);
+    }
+    .btn-gold:hover {
+      background: var(--accent-gold-hover);
+      border-color: var(--accent-gold-hover);
+      color: var(--brand-ink);
+    }
+    .btn-outline {
+      background: var(--canvas-white);
+      color: var(--brand-ink);
+      border-color: var(--brand-ink);
+    }
+    .btn-outline:hover {
+      background: var(--brand-ink);
+      color: var(--canvas-white);
+    }
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.85rem;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-line);
+      background: var(--canvas-white);
+      color: var(--brand-ink);
+      cursor: pointer;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background: rgba(12, 27, 51, 0.56);
+      display: none;
+    }
+    .mobile-drawer-backdrop.open {
+      display: block;
+    }
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 88vw);
+      background: var(--canvas-white);
+      z-index: 410;
+      padding: 20px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -16px 0 40px rgba(12, 27, 51, 0.18);
+    }
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-line);
+    }
+    .drawer-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border-line);
+      background: var(--canvas-ice);
+      color: var(--brand-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 20px;
+    }
+    .drawer-nav a {
+      padding: 12px 10px;
+      border-radius: var(--radius-sm);
+      color: var(--brand-ink);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .drawer-nav a:hover {
+      background: var(--canvas-ice);
+      color: var(--brand-cobalt);
+    }
+    .drawer-footer {
+      border-top: 1px solid var(--border-line);
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* 3. Dimensional Layered Split Hero */
+    .hero-section {
+      background: var(--canvas-white);
+      padding-block: clamp(40px, 6vw, 76px) clamp(56px, 8vw, 96px);
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+      gap: clamp(32px, 5vw, 64px);
+      align-items: center;
+    }
+    .hero-copy h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.15rem, 4.2vw, 3.45rem);
+      line-height: 1.07;
+      letter-spacing: -0.025em;
+      color: var(--brand-ink);
+      margin: 0 0 22px;
+    }
+    .hero-sub {
+      font-size: clamp(1.02rem, 1.35vw, 1.15rem);
+      line-height: 1.62;
+      color: var(--ink-muted);
+      margin: 0 0 30px;
+      max-width: 54ch;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-line);
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--brand-ink);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .hero-meta-item svg {
+      color: var(--brand-cobalt);
+      flex-shrink: 0;
+    }
+    a.hero-meta-item:hover {
+      color: var(--brand-cobalt);
+      text-decoration: underline;
+    }
+
+    /* Layered Hero Photography */
+    .hero-media {
+      position: relative;
+      padding-left: clamp(24px, 4vw, 52px);
+      padding-bottom: clamp(44px, 6vw, 76px);
+    }
+    .hero-primary-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--canvas-ice);
+      aspect-ratio: 4 / 3;
+      will-change: transform;
+    }
+    .hero-primary-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+    .hero-accent-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      z-index: 2;
+    }
+    .hero-accent-bar .ua-blue {
+      background: var(--brand-cobalt);
+    }
+    .hero-accent-bar .ua-yellow {
+      background: var(--accent-gold);
+    }
+    .hero-secondary-plate {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 54%;
+      background: var(--canvas-white);
+      padding: 7px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 22px 48px rgba(12, 27, 51, 0.22);
+      will-change: transform;
+      z-index: 3;
+    }
+    .hero-secondary-plate img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 9px;
+    }
+    .hero-plate-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 6px 3px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--brand-ink);
+    }
+    .hero-plate-dot {
+      width: 24px;
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      flex-shrink: 0;
+    }
+    .hero-plate-dot i:first-child {
+      background: var(--brand-cobalt);
+    }
+    .hero-plate-dot i:last-child {
+      background: var(--accent-gold);
+    }
+
+    /* Section Foundations */
+    .section {
+      padding-block: clamp(56px, 7.5vw, 96px);
+    }
+    .section-ice {
+      background: var(--canvas-ice);
+    }
+    .section-white {
+      background: var(--canvas-white);
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: clamp(28px, 4vw, 44px);
+    }
+    .section-head-copy {
+      max-width: 68ch;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.7rem, 3vw, 2.45rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--brand-ink);
+      margin: 0 0 12px;
+    }
+    .section-sub {
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* 4. Filterable Events Deck */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .filter-pill {
+      background: var(--canvas-white);
+      color: var(--brand-ink);
+      border: 1px solid var(--border-line);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .filter-pill:hover {
+      border-color: var(--brand-cobalt);
+      color: var(--brand-cobalt);
+    }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--brand-cobalt);
+      border-color: var(--brand-cobalt);
+      color: var(--canvas-white);
+    }
+
+    .events-featured {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      background: var(--canvas-white);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 24px;
+      cursor: pointer;
+      transition: border-color 0.18s ease;
+    }
+    .events-featured:hover {
+      border-color: var(--brand-cobalt);
+    }
+    .events-featured-media {
+      position: relative;
+      min-height: 300px;
+      overflow: hidden;
+      background: var(--brand-ink);
+    }
+    .events-featured-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .events-featured:hover .events-featured-media img {
+      transform: scale(1.03);
+    }
+    .events-featured-body {
+      padding: clamp(24px, 3.2vw, 38px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .event-tag {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--canvas-ice);
+      color: var(--brand-cobalt);
+    }
+    .event-tag-gold {
+      background: var(--accent-gold);
+      color: var(--brand-ink);
+    }
+    .event-date {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--brand-cobalt);
+      margin: 10px 0 8px;
+    }
+    .events-featured-body h3 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      margin: 0 0 12px;
+      color: var(--brand-ink);
+    }
+    .event-summary {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      margin: 0 0 16px;
+    }
+    .event-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: var(--brand-ink);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .event-meta-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .event-meta-list svg {
+      color: var(--brand-cobalt);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .promo-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--canvas-ice);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+    }
+    .promo-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--brand-ink);
+    }
+    .promo-code-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent-gold);
+      color: var(--brand-ink);
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    .promo-code-btn:hover {
+      background: var(--accent-gold-hover);
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .event-card {
+      background: var(--canvas-white);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: border-color 0.18s ease;
+    }
+    .event-card:hover {
+      border-color: var(--brand-cobalt);
+    }
+    .event-card-media {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--canvas-ice);
+    }
+    .event-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .event-card:hover .event-card-media img {
+      transform: scale(1.03);
+    }
+    .event-card-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .event-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.12rem;
+      line-height: 1.28;
+      margin: 0 0 10px;
+      color: var(--brand-ink);
+    }
+    .event-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-line);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--brand-cobalt);
+    }
+
+    /* 5. Interactive Venue & Film/TV Explorer */
+    .venue-explorer {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+      gap: clamp(24px, 4vw, 44px);
+      align-items: start;
+    }
+    .venue-stage {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-line);
+      background: var(--canvas-white);
+    }
+    .venue-stage-photo {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--brand-ink);
+      overflow: hidden;
+    }
+    .venue-stage-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.22s ease;
+    }
+    .venue-stage-bar {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--canvas-white);
+      border-top: 1px solid var(--border-line);
+    }
+    .venue-stage-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--brand-ink);
+    }
+    .venue-stage-spec {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+    .room-switcher {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .room-btn {
+      background: var(--canvas-white);
+      border: 1.5px solid var(--border-line);
+      border-radius: var(--radius-sm);
+      padding: 6px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.16s ease, background 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .room-btn:hover {
+      border-color: var(--brand-cobalt);
+    }
+    .room-btn[aria-pressed="true"] {
+      border-color: var(--brand-cobalt);
+      background: var(--canvas-ice);
+    }
+    .room-btn img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+    .room-btn span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--brand-ink);
+      line-height: 1.25;
+      padding-inline: 2px;
+    }
+
+    .rental-panel {
+      background: var(--canvas-ice);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 3vw, 32px);
+    }
+    .rental-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .rental-tab-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--canvas-white);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--brand-ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .rental-tab-btn:hover {
+      border-color: var(--brand-cobalt);
+    }
+    .rental-tab-btn[aria-selected="true"] {
+      background: var(--brand-cobalt);
+      border-color: var(--brand-cobalt);
+      color: var(--canvas-white);
+    }
+    .rental-price {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+      color: var(--brand-ink);
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .rental-summary {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+    .rental-bullets {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rental-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--brand-ink);
+      line-height: 1.48;
+    }
+    .rental-bullets svg {
+      color: var(--brand-cobalt);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .rental-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .rental-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    /* 6. Resident Culture + Verified Newcomer Hub */
+    .culture-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+      gap: clamp(24px, 4vw, 40px);
+      align-items: start;
+    }
+    .residents-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .resident-card {
+      background: var(--canvas-white);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+    }
+    .resident-card-media {
+      background: var(--canvas-ice);
+      min-height: 168px;
+    }
+    .resident-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .resident-card-body {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .resident-role {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brand-cobalt);
+      margin-bottom: 4px;
+    }
+    .resident-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.12rem;
+      margin: 0 0 8px;
+      color: var(--brand-ink);
+    }
+    .resident-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .resources-panel {
+      background: var(--canvas-white);
+      border: 1px solid var(--border-line);
+      border-left: 4px solid var(--brand-cobalt);
+      border-radius: var(--radius-md);
+      padding: clamp(22px, 3vw, 30px);
+    }
+    .resources-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-line);
+      margin-bottom: 18px;
+    }
+    .resources-header h3 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin: 0;
+      color: var(--brand-ink);
+    }
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--canvas-ice);
+      color: var(--brand-cobalt);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .resource-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .resource-item {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-line);
+    }
+    .resource-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .resource-item h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 4px;
+      color: var(--brand-ink);
+    }
+    .resource-org {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brand-cobalt);
+      margin-bottom: 6px;
+    }
+    .resource-item p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 0 0 10px;
+      line-height: 1.52;
+    }
+    .resource-link {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--brand-cobalt);
+      font-weight: 600;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* 7. Action Strip: Membership, Volunteer & Dual-Entity Giving */
+    .involved-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-bottom: 28px;
+    }
+    .action-card {
+      background: var(--canvas-white);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .action-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--canvas-ice);
+      color: var(--brand-cobalt);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .action-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin: 0 0 10px;
+      color: var(--brand-ink);
+    }
+    .action-card p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      line-height: 1.58;
+    }
+
+    /* Dual-Entity Giving Strip */
+    .dual-entity-strip {
+      background: var(--canvas-ice);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 3vw, 34px);
+    }
+    .dual-entity-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .dual-entity-head h3 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      margin: 0 0 6px;
+      color: var(--brand-ink);
+    }
+    .dual-entity-head p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      max-width: 66ch;
+    }
+    .entity-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .entity-box {
+      background: var(--canvas-white);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .entity-box.c3 {
+      border-top: 4px solid var(--brand-cobalt);
+    }
+    .entity-box.c4 {
+      border-top: 4px solid var(--accent-gold);
+    }
+    .entity-pill {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .entity-pill.c3 {
+      background: #E5EFFD;
+      color: var(--brand-cobalt);
+    }
+    .entity-pill.c4 {
+      background: var(--accent-gold);
+      color: var(--brand-ink);
+    }
+    .entity-box h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin: 0 0 8px;
+      color: var(--brand-ink);
+    }
+    .entity-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* 8. Constant Contact Band */
+    .newsletter-band {
+      background: var(--brand-cobalt);
+      border-top: 5px solid var(--accent-gold);
+      color: var(--canvas-white);
+      padding-block: clamp(48px, 6vw, 72px);
+    }
+    .newsletter-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+    }
+    .newsletter-band h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      color: var(--canvas-white);
+    }
+    .newsletter-band p {
+      margin: 0;
+      color: #E3EEFF;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+    .newsletter-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(130px, 0.75fr) auto;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .newsletter-form input,
+    .newsletter-form select {
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: var(--canvas-white);
+      color: var(--brand-ink);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      font-size: 0.95rem;
+      min-width: 0;
+    }
+    .newsletter-form input:focus-visible,
+    .newsletter-form select:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+    .newsletter-status {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(12, 27, 51, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--canvas-white);
+      font-size: 0.92rem;
+      font-weight: 500;
+      display: none;
+    }
+    .newsletter-status.show {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Governance & Visit 4315 Melrose Band */
+    .about-visit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(24px, 4vw, 40px);
+    }
+    .info-panel {
+      background: var(--canvas-white);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .info-panel-photo {
+      aspect-ratio: 16 / 9;
+      background: var(--canvas-ice);
+      overflow: hidden;
+    }
+    .info-panel-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .info-panel-body {
+      padding: clamp(22px, 3vw, 30px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 16px;
+    }
+    .info-panel h3 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.32rem;
+      margin: 0 0 10px;
+      color: var(--brand-ink);
+    }
+    .info-panel p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+    .visit-details {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--brand-ink);
+    }
+    .visit-details li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .visit-details svg {
+      color: var(--brand-cobalt);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--brand-ink);
+      color: #DCE4F0;
+      padding-block: 52px 36px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 32px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid rgba(220, 228, 240, 0.16);
+    }
+    .footer-brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .footer-brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .footer-brand-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--canvas-white);
+      margin-bottom: 4px;
+    }
+    .footer-sub {
+      font-size: 0.88rem;
+      color: #B8C7DE;
+    }
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--canvas-white);
+      margin: 0 0 12px;
+    }
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.9rem;
+    }
+    .footer-links a,
+    .footer-links button {
+      color: #CBD7EA;
+      text-decoration: none;
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: left;
+    }
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--accent-gold);
+      text-decoration: underline;
+    }
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: #B8C7DE;
+      line-height: 1.55;
+    }
+    .footer-legal {
+      max-width: 78ch;
+      margin: 0;
+    }
+    .footer-legal-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-legal-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #DCE4F0;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer-legal-links button:hover {
+      color: var(--accent-gold);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .main-nav {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-media {
+        max-width: 680px;
+      }
+      .venue-explorer,
+      .culture-layout,
+      .newsletter-grid {
+        grid-template-columns: 1fr;
+      }
+      .events-grid,
+      .involved-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .header-actions .lang-toggle,
+      .header-actions .btn-donate-desktop {
+        display: none;
+      }
+      .events-featured {
+        grid-template-columns: 1fr;
+      }
+      .events-featured-media {
+        min-height: 220px;
+      }
+      .events-grid,
+      .involved-grid,
+      .entity-columns,
+      .about-visit-grid,
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+      .resident-card {
+        grid-template-columns: 1fr;
+      }
+      .resident-card-media {
+        aspect-ratio: 16 / 10;
+        min-height: 0;
+      }
+      .room-switcher {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .newsletter-form {
+        grid-template-columns: 1fr;
+      }
+      .hero-media {
+        padding-left: 16px;
+        padding-bottom: 54px;
+      }
+      .hero-secondary-plate {
+        width: 64%;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .brand-name {
+        font-size: 0.88rem;
+      }
+      .brand-crest {
+        width: 38px;
+        height: 38px;
+      }
+      .room-switcher {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-cta-row .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Architectural Ukrainian Flag Blue & Yellow Stripe -->
+  <div class="ua-flag-stripe" aria-hidden="true">
+    <span class="ua-blue"></span>
+    <span class="ua-yellow"></span>
+  </div>
+
+  <!-- 1. Slim Dismissible Civic Banner -->
+  <div class="civic-banner" id="civic-banner" role="region" aria-label="Civic announcement">
+    <div class="container civic-banner-inner">
+      <div class="civic-banner-copy">
+        <svg class="civic-banner-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 11l18-5v12L3 13v-2z" />
+          <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+        </svg>
+        <span id="alert-text">Civic Action: Sign the petition to proclaim February 2027 as Month of Ukrainian Unbrokenness &amp; Resilience in California.</span>
+        <button type="button" class="civic-banner-action" id="alert-action-btn">Learn more</button>
+      </div>
+      <button type="button" class="civic-banner-close" id="dismiss-banner-btn" aria-label="Dismiss announcement">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. Crisp Modern Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="#top" aria-label="Ukrainian Culture Center Los Angeles Home">
+        <img class="brand-crest" src="assets/img/ucc-crest.png" alt="Ukrainian Culture Center official coat of arms" />
+        <span class="brand-text">
+          <span class="brand-name" id="brand-name">Ukrainian Culture Center</span>
+          <span class="brand-city" id="brand-city">Los Angeles</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#events" id="nav-events">Events</a>
+        <a href="#rent" id="nav-rent">Visit &amp; Rent</a>
+        <a href="#community" id="nav-community">Community</a>
+        <a href="#involved" id="nav-involved">Get Involved</a>
+        <a href="#about" id="nav-about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="uk" aria-pressed="false">УКР</button>
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm btn-donate-desktop" id="header-donate-btn">Donate</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div>
+      <div class="drawer-head">
+        <span class="brand-name" id="drawer-brand-name">Ukrainian Culture Center</span>
+        <button type="button" class="drawer-close" id="mobile-menu-close" aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <nav class="drawer-nav" aria-label="Mobile menu links">
+        <a href="#events" class="drawer-link" id="mnav-events">Events</a>
+        <a href="#rent" class="drawer-link" id="mnav-rent">Visit &amp; Rent</a>
+        <a href="#community" class="drawer-link" id="mnav-community">Community</a>
+        <a href="#involved" class="drawer-link" id="mnav-involved">Get Involved</a>
+        <a href="#about" class="drawer-link" id="mnav-about">About</a>
+      </nav>
+    </div>
+    <div class="drawer-footer">
+      <div class="lang-toggle" role="group" aria-label="Mobile language switcher" style="justify-content:center;">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="uk" aria-pressed="false">УКР</button>
+        <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <button type="button" class="btn btn-gold" id="drawer-donate-btn" style="width:100%;">Donate</button>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- 3. Dimensional Layered Split Hero -->
+    <section class="hero-section" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Culture, Cinema &amp; Gathering on Melrose Avenue</h1>
+          <p class="hero-sub" id="hero-sub">
+            Experience Ukrainian music, film festivals, and community life — or host your next celebration, summit, or film shoot in our 1924 landmark hall.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#events" class="btn btn-primary" id="hero-cta-events">
+              <span>See upcoming events</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#rent" class="btn btn-outline" id="hero-cta-rent">Rent our space</a>
+          </div>
+          <div class="hero-meta-bar">
+            <a href="#visit" class="hero-meta-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2.5" />
+              </svg>
+              <span id="hero-location-cue">4315 Melrose Ave · East Hollywood</span>
+            </a>
+            <span class="hero-meta-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M9 4v16M15 4v16M3 10h18" />
+              </svg>
+              <span id="hero-parking-cue">LACC Weekend Parking &amp; 1924 Landmark Hall</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-media" aria-label="Ukrainian Culture Center exterior and 1924 vaulted hall interior">
+          <div class="hero-primary-frame" id="hero-parallax-main">
+            <div class="hero-accent-bar" aria-hidden="true"><span class="ua-blue"></span><span class="ua-yellow"></span></div>
+            <img src="assets/img/exterior-melrose.jpg" alt="Sunlit daylight facade of the Ukrainian Culture Center at 4315 Melrose Ave in East Hollywood flying US and Ukrainian flags" />
+          </div>
+          <div class="hero-secondary-plate" id="hero-parallax-plate">
+            <img src="assets/img/hero-dancers-hall.jpg" alt="Ukrainian folk dancers performing under the 1924 cobalt-blue and gold vaulted dome inside the UCC Main Hall" />
+            <div class="hero-plate-caption">
+              <span id="hero-plate-label">1924 Vaulted Dome · Main Hall</span>
+              <span class="hero-plate-dot" aria-hidden="true"><i></i><i></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Filterable Events Deck -->
+    <section class="section section-ice" id="events">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <h2 class="section-title" id="events-title">Upcoming public events</h2>
+            <p class="section-sub" id="events-sub">Enter an event once — homepage, calendar, parking guide, and archive stay in sync automatically. Private invitations never appear here.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="view-all-events-btn">Explore past highlights &amp; calendar</button>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter upcoming events" id="event-filters"></div>
+
+        <div id="events-deck-root"></div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Venue & Film/TV Explorer -->
+    <section class="section section-white" id="rent">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <h2 class="section-title" id="rent-title">Rent our historic 1924 Melrose Hall</h2>
+            <p class="section-sub" id="rent-sub">Nearly 5,000 sq ft of vaulted architectural character, stage with 21 ft proscenium, bar, kitchen, and upstairs studios. Clear rates, zero public calendar leaks.</p>
+          </div>
+        </div>
+
+        <div class="venue-explorer">
+          <div>
+            <div class="venue-stage">
+              <div class="venue-stage-photo">
+                <img id="venue-stage-img" src="assets/img/venue-main-hall.jpg" alt="Sunlit architectural view of the UCC Main Hall from the stage" />
+              </div>
+              <div class="venue-stage-bar">
+                <span class="venue-stage-name" id="venue-stage-name">Main Hall</span>
+                <span class="venue-stage-spec tabular" id="venue-stage-spec">~5,000 sq ft · 21 ft proscenium · Refinished wood floor</span>
+              </div>
+            </div>
+            <div class="room-switcher" role="group" aria-label="Inspect venue spaces" id="room-switcher"></div>
+          </div>
+
+          <div class="rental-panel">
+            <div class="rental-tabs" role="tablist" aria-label="Rental categories" id="rental-tabs"></div>
+            <div id="rental-detail-pane" role="tabpanel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Vibrant Resident Culture + Verified Newcomer Hub -->
+    <section class="section section-ice" id="community">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <h2 class="section-title" id="community-title">Resident organizations &amp; newcomer help</h2>
+            <p class="section-sub" id="community-sub">Home to Los Angeles’s enduring Ukrainian cultural groups and verified local resources reviewed every 90 days.</p>
+          </div>
+        </div>
+
+        <div class="culture-layout">
+          <div class="residents-stack" id="residents-list"></div>
+
+          <aside class="resources-panel" aria-labelledby="resources-heading">
+            <div class="resources-header">
+              <h3 id="resources-heading">LA Newcomer &amp; Community Resources</h3>
+              <span class="verified-pill" id="resources-verified-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+                <span id="resources-verified-text">Reviewed every 90 days</span>
+              </span>
+            </div>
+            <div class="resource-list" id="resources-list"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Action Strip: Membership, Volunteer Shifts & Dual-Entity Giving -->
+    <section class="section section-white" id="involved">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <h2 class="section-title" id="involved-title">Be part of what keeps the Center thriving</h2>
+            <p class="section-sub" id="involved-sub">Separate, clear paths to become a voting member, volunteer for an event shift, or support the building and charitable programs.</p>
+          </div>
+        </div>
+
+        <div class="involved-grid" id="involved-cards-root"></div>
+
+        <div class="dual-entity-strip" aria-labelledby="donate-title">
+          <div class="dual-entity-head">
+            <div>
+              <h3 id="donate-title">Support our mission with clarity</h3>
+              <p id="donate-sub">The Ukrainian Culture Center Foundation (501(c)(3)) and the Ukrainian Culture Center (501(c)(4)) are separate legal entities so every gift goes exactly where you intend.</p>
+            </div>
+            <button type="button" class="btn btn-gold" id="dual-compare-btn">Compare giving options</button>
+          </div>
+          <div class="entity-columns">
+            <div class="entity-box c3">
+              <div>
+                <span class="entity-pill c3" id="c3-pill">501(c)(3) · Tax-Deductible</span>
+                <h4 id="c3-title">Ukrainian Culture Center Foundation, Inc.</h4>
+                <p id="c3-desc">Charitable arts programming, Holodomor educator workshops, youth cultural initiatives, and community aid — tax-deductible to the fullest extent of the law.</p>
+              </div>
+              <div>
+                <button type="button" class="btn btn-primary btn-sm" id="c3-cta">Give to Foundation (501(c)(3))</button>
+              </div>
+            </div>
+            <div class="entity-box c4">
+              <div>
+                <span class="entity-pill c4" id="c4-pill">501(c)(4) · Building &amp; Operations</span>
+                <h4 id="c4-title">Ukrainian Culture Center (UCC / YKO)</h4>
+                <p id="c4-desc">Preserves our historic 1924 Melrose Avenue building, funds civic advocacy, and supports daily operations via Givebutter. Not tax-deductible as a charitable contribution.</p>
+              </div>
+              <div>
+                <button type="button" class="btn btn-gold btn-sm" id="c4-cta">Support Building via Givebutter</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Constant Contact Newsletter Band -->
+    <section class="newsletter-band" aria-labelledby="newsletter-title">
+      <div class="container newsletter-grid">
+        <div>
+          <h2 id="newsletter-title">Stay connected with Los Angeles Ukrainian life</h2>
+          <p id="newsletter-sub">Receive curated monthly event announcements in your preferred language. Newsletter signup is always separate from membership.</p>
+        </div>
+        <div>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input type="email" id="newsletter-email" required placeholder="Enter your email address" autocomplete="email" />
+            <label for="newsletter-lang" class="sr-only">Preferred language</label>
+            <select id="newsletter-lang" aria-label="Preferred newsletter language">
+              <option value="en">English</option>
+              <option value="uk">Українська</option>
+              <option value="es">Español</option>
+            </select>
+            <button type="submit" class="btn btn-gold" id="newsletter-btn">Subscribe</button>
+          </form>
+          <div class="newsletter-status" id="newsletter-status" role="status" aria-live="polite">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+            <span id="newsletter-status-text"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Leadership & Visit 4315 Melrose Band -->
+    <section class="section section-ice" id="about">
+      <div class="container about-visit-grid">
+        <article class="info-panel">
+          <div class="info-panel-photo">
+            <img src="assets/img/community-board.jpg" alt="Ukrainian Culture Center Los Angeles Board of Directors and Trustees on stage" />
+          </div>
+          <div class="info-panel-body">
+            <div>
+              <h3 id="board-title">2025–2027 Leadership &amp; Governance</h3>
+              <p id="board-desc">Led by President Taras Semchyshyn, Vice President Dr. Olga Popel, Treasurer Halyna Bond, Secretary Natasha Rudenko, and our elected Board of Directors and Trustees. Next Annual General Meeting: Sunday, May 16, 2027.</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-outline btn-sm" id="board-agm-btn">Annual Meeting &amp; Elections Info</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="info-panel" id="visit">
+          <div class="info-panel-photo">
+            <img src="assets/img/venue-event-crowd.jpg" alt="Packed community gathering inside the Ukrainian Culture Center on Melrose Avenue" />
+          </div>
+          <div class="info-panel-body">
+            <div>
+              <h3 id="visit-title">Visit 4315 Melrose Ave</h3>
+              <p id="visit-sub">East Hollywood, just east of US-101 at Heliotrope Dr. Verified parking guidance is posted on every event.</p>
+              <ul class="visit-details">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z" />
+                    <circle cx="12" cy="11" r="2.5" />
+                  </svg>
+                  <span>4315 Melrose Ave, Los Angeles, CA 90029</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <a href="tel:+13236653703" class="tabular">(323) 665-3703</a>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="M3 7l9 6 9-6" />
+                  </svg>
+                  <a href="mailto:ukrainianculturecenterla@gmail.com">ukrainianculturecenterla@gmail.com</a>
+                </li>
+              </ul>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a class="btn btn-primary btn-sm" href="https://maps.google.com/?q=4315+Melrose+Ave,+Los+Angeles,+CA+90029" target="_blank" rel="noopener" id="directions-btn">Get Directions</a>
+              <button type="button" class="btn btn-outline btn-sm" id="visit-rent-btn">Rent our space</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Modern Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/img/ucc-crest.png" alt="Ukrainian Culture Center coat of arms" />
+          <div>
+            <div class="footer-brand-name" id="footer-brand-name">Ukrainian Culture Center · Los Angeles</div>
+            <div class="footer-sub" id="footer-brand-sub">Est. 1944 · 4315 Melrose Ave</div>
+            <div class="footer-sub tabular" style="margin-top:6px;">(323) 665-3703 · ukrainianculturecenterla@gmail.com</div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 id="footer-explore-heading">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#events" id="fnav-events">Events</a></li>
+            <li><a href="#rent" id="fnav-rent">Visit &amp; Rent</a></li>
+            <li><a href="#community" id="fnav-community">Community</a></li>
+            <li><a href="#about" id="fnav-about">About</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 id="footer-action-heading">Take Action</h4>
+          <ul class="footer-links">
+            <li><button type="button" id="fbtn-membership">Become a Member</button></li>
+            <li><button type="button" id="fbtn-volunteer">Volunteer Shifts</button></li>
+            <li><button type="button" id="fbtn-rental">Request dates &amp; pricing</button></li>
+            <li><button type="button" id="fbtn-donate">Donate (501(c)(3) / 501(c)(4))</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-legal" id="footer-legal">
+          Ukrainian Culture Center, Inc. is a California 501(c)(4) nonprofit mutual-benefit corporation. The Ukrainian Culture Center Foundation, Inc. is a separate 501(c)(3) public charity.
+        </p>
+        <div class="footer-legal-links">
+          <button type="button" id="footer-privacy">Privacy Policy</button>
+          <button type="button" id="footer-terms">Terms of Use</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/ucc-data.js"></script>
+  <script src="assets/js/ucc-modals.js"></script>
+  <script>
+    (function () {
+      const EXTRA_UI = {
+        en: {
+          locationCue: "4315 Melrose Ave · East Hollywood",
+          parkingCue: "LACC Weekend Parking · Est. 1944",
+          plateLabel: "1924 Vaulted Dome · Main Hall",
+          promoPrefix: "20% off with exclusive UCC code",
+          copyBtn: "Copy UCCLA20",
+          copiedToast: "Copied code UCCLA20 to clipboard",
+          viewDetails: "Details & parking",
+          resourcesHeading: "LA Newcomer & Community Resources",
+          reviewedBadge: "Reviewed every 90 days",
+          resourceAction: "Open verified guide info",
+          confidentialNote: "Internal venue availability calendar stays private to our Hall Manager & Board.",
+          c3Pill: "501(c)(3) · Tax-Deductible",
+          c3Title: "Ukrainian Culture Center Foundation, Inc.",
+          c3Desc: "Charitable cultural programming, Holodomor educator workshops, youth arts, and community aid — tax-deductible to the fullest extent of the law.",
+          c3Cta: "Give to Foundation (501(c)(3))",
+          c4Pill: "501(c)(4) · Building & Operations",
+          c4Title: "Ukrainian Culture Center (UCC / YKO)",
+          c4Desc: "Preserves our historic 1924 Melrose Avenue building, supports civic advocacy, and funds daily operations via Givebutter. Not tax-deductible.",
+          c4Cta: "Support Building via Givebutter",
+          agmBtn: "Annual Meeting & Elections Info",
+          directionsBtn: "Get Directions",
+          exploreHeading: "Explore",
+          actionHeading: "Take Action",
+          donateFooter: "Donate (501(c)(3) / 501(c)(4))",
+          petitionToast: "California petition info: Feb 2027 Month of Ukrainian Unbrokenness & Resilience — verified civic link opens in production.",
+          archiveToast: "Full archive & single-source public calendar (excludes confidential private rentals).",
+          invalidEmail: "Please enter a valid email address.",
+          rooms: [
+            { id: "main-hall", name: "Main Hall", spec: "~5,000 sq ft · 21 ft proscenium · Refinished wood floor", img: "assets/img/venue-main-hall.jpg", alt: "Sunlit architectural view of the UCC Main Hall from the stage" },
+            { id: "balcony", name: "Balcony & Film", spec: "Vaulted dome sightlines · Full-building film shoots ($7,500/day)", img: "assets/img/venue-banquet-balcony.jpg", alt: "Balcony perspective overlooking the Main Hall banquet and production floor" },
+            { id: "gala", name: "Gala Setup", spec: "Banquets, weddings, quinceañeras & awards nights up to 400+ guests", img: "assets/img/venue-gala-setup.jpg", alt: "Main Hall arranged with round banquet tables and stage lighting for a gala" },
+            { id: "studio", name: "Dance Studio", spec: "Sunlit upstairs studio · Mirrors, wood floor & adjacent classrooms", img: "assets/img/studio-rehearsal.jpg", alt: "Upstairs sunlit dance studio during folk dance rehearsal" },
+            { id: "exterior", name: "Melrose Exterior", spec: "4315 Melrose Ave landmark facade · Back-alley load-in & ADA entry", img: "assets/img/exterior-melrose.jpg", alt: "Daylight exterior of 4315 Melrose Ave with US and Ukrainian flags" }
+          ]
+        },
+        uk: {
+          locationCue: "4315 Melrose Ave · Східний Голлівуд",
+          parkingCue: "Паркінг LACC у вихідні · Засн. 1944",
+          plateLabel: "Історичний купол 1924 р. · Головна зала",
+          promoPrefix: "Знижка 20% за кодом УКО",
+          copyBtn: "Копіювати UCCLA20",
+          copiedToast: "Промокод UCCLA20 скопійовано",
+          viewDetails: "Деталі та паркування",
+          resourcesHeading: "Ресурси для новоприбулих і громади",
+          reviewedBadge: "Перевірка кожні 90 днів",
+          resourceAction: "Переглянути перевірену інформацію",
+          confidentialNote: "Внутрішній графік зайнятості зали доступний лише адміністратору та Управі.",
+          c3Pill: "501(c)(3) · Податкова пільга",
+          c3Title: "Фундація Українського культурного осередку",
+          c3Desc: "Благодійні культурні програми, освітні воркшопи про Голодомор, мистецтво для молоді та підтримка громади — внески підлягають податковому вирахуванню.",
+          c3Cta: "Підтримати Фундацію (501(c)(3))",
+          c4Pill: "501(c)(4) · Будівля та діяльність",
+          c4Title: "Український культурний осередок (УКО)",
+          c4Desc: "Збереження історичної будівлі 1924 року на Мелроуз, громадська діяльність і щоденна робота через Givebutter. Без податкової пільги.",
+          c4Cta: "Підтримати Осередок (Givebutter)",
+          agmBtn: "Інформація про Загальні збори",
+          directionsBtn: "Прокласти маршрут",
+          exploreHeading: "Навігація",
+          actionHeading: "Долучитися",
+          donateFooter: "Підтримати (501(c)(3) / 501(c)(4))",
+          petitionToast: "Петиція Каліфорнії: лютий 2027 — Місяць української незламності та стійкості.",
+          archiveToast: "Повний архів і відкритий календар подій (приватні оренди не публікуються).",
+          invalidEmail: "Будь ласка, введіть коректну електронну пошту.",
+          rooms: [
+            { id: "main-hall", name: "Головна зала", spec: "~5 000 кв. футів · Сцена 21 фут · Оновлена дерев’яна підлога", img: "assets/img/venue-main-hall.jpg", alt: "Світла головна зала УКО зі сцени" },
+            { id: "balcony", name: "Балкон і кіно", spec: "Огляд купола · Кінозйомки всієї будівлі ($7,500 / 12 год)", img: "assets/img/venue-banquet-balcony.jpg", alt: "Вид із балкона на головну залу" },
+            { id: "gala", name: "Бенкетна зала", spec: "Весілля, концерти, гала-вечори та урочистості", img: "assets/img/venue-gala-setup.jpg", alt: "Головна зала, підготовлена для урочистого бенкету" },
+            { id: "studio", name: "Танцювальна студія", spec: "Світла студія на 2-му поверсі · Дзеркала та класи", img: "assets/img/studio-rehearsal.jpg", alt: "Репетиція в танцювальній студії на другому поверсі" },
+            { id: "exterior", name: "Фасад на Мелроуз", spec: "4315 Melrose Ave · Завантаження з алеї та доступ ADA", img: "assets/img/exterior-melrose.jpg", alt: "Історичний фасад 4315 Melrose Ave з прапорами США та України" }
+          ]
+        },
+        es: {
+          locationCue: "4315 Melrose Ave · East Hollywood",
+          parkingCue: "Garaje LACC fin de semana · Est. 1944",
+          plateLabel: "Cúpula Histórica 1924 · Salón Principal",
+          promoPrefix: "20% de descuento con código UCC",
+          copyBtn: "Copiar UCCLA20",
+          copiedToast: "Código UCCLA20 copiado al portapapeles",
+          viewDetails: "Detalles y estacionamiento",
+          resourcesHeading: "Recursos Comunitarios Verificados",
+          reviewedBadge: "Revisado cada 90 días",
+          resourceAction: "Ver guía verificada",
+          confidentialNote: "El calendario interno de disponibilidad es confidencial para la administración y la Junta.",
+          c3Pill: "501(c)(3) · Deducible de Impuestos",
+          c3Title: "Ukrainian Culture Center Foundation, Inc.",
+          c3Desc: "Programas culturales benéficos, talleres educativos del Holodomor, arte juvenil y apoyo comunitario — deducible de impuestos conforme a la ley.",
+          c3Cta: "Donar a la Fundación (501(c)(3))",
+          c4Pill: "501(c)(4) · Edificio y Operaciones",
+          c4Title: "Centro Cultural Ucraniano (UCC / YKO)",
+          c4Desc: "Conserva nuestro edificio histórico de 1924 en Melrose Avenue y financia operaciones diarias vía Givebutter. No deducible de impuestos.",
+          c4Cta: "Apoyar el Edificio vía Givebutter",
+          agmBtn: "Asamblea Anual y Elecciones",
+          directionsBtn: "Cómo llegar",
+          exploreHeading: "Explorar",
+          actionHeading: "Participar",
+          donateFooter: "Donar (501(c)(3) / 501(c)(4))",
+          petitionToast: "Petición en California: Febrero 2027 Mes de la Resiliencia Ucraniana.",
+          archiveToast: "Calendario público y archivo de eventos (sin revelar alquileres privados).",
+          invalidEmail: "Por favor ingrese un correo electrónico válido.",
+          rooms: [
+            { id: "main-hall", name: "Salón Principal", spec: "~5,000 sq ft · Escenario 21 ft · Pista de madera", img: "assets/img/venue-main-hall.jpg", alt: "Vista iluminada del Salón Principal desde el escenario" },
+            { id: "balcony", name: "Balcón y Cine", spec: "Vista a la cúpula · Jornadas de filmación ($7,500 / 12 hrs)", img: "assets/img/venue-banquet-balcony.jpg", alt: "Vista desde el balcón hacia el salón principal" },
+            { id: "gala", name: "Montaje de Gala", spec: "Quinceañeras, bodas, banquetes y galas culturales", img: "assets/img/venue-gala-setup.jpg", alt: "Salón principal listo para banquete y gala" },
+            { id: "studio", name: "Estudio de Danza", spec: "Estudio superior iluminado · Espejos y salones", img: "assets/img/studio-rehearsal.jpg", alt: "Ensayo de danza en el estudio del segundo piso" },
+            { id: "exterior", name: "Fachada Melrose", spec: "4315 Melrose Ave · Acceso trasero de carga y ADA", img: "assets/img/exterior-melrose.jpg", alt: "Fachada histórica de 4315 Melrose Ave" }
+          ]
+        }
+      };
+
+      const ICONS = {
+        calendar: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+        pin: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z"/><circle cx="12" cy="11" r="2.5"/></svg>',
+        globe: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"/></svg>',
+        copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+        arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>',
+        check: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>',
+        lock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+        users: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+        hands: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3M4 11h16M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M9 16l2 2 4-4"/></svg>',
+        heart: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12C19 16.5 12 21 12 21z"/></svg>'
+      };
+
+      const state = {
+        lang: "en",
+        filter: "all",
+        rentalTab: "events",
+        roomIndex: 0
+      };
+
+      window.UCC_LANG = state.lang;
+
+      function t() {
+        return window.UCC_DATA.i18n[state.lang] || window.UCC_DATA.i18n.en;
+      }
+
+      function ui() {
+        return EXTRA_UI[state.lang] || EXTRA_UI.en;
+      }
+
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+
+      function renderStaticCopy() {
+        const d = t();
+        const u = ui();
+        document.documentElement.lang = state.lang;
+        window.UCC_LANG = state.lang;
+
+        setText("alert-text", d.alertText);
+        setText("alert-action-btn", d.alertAction);
+
+        setText("brand-name", d.brandName);
+        setText("brand-city", d.brandCity);
+        setText("drawer-brand-name", d.brandName);
+
+        setText("nav-events", d.nav.events);
+        setText("nav-rent", d.nav.visitRent);
+        setText("nav-community", d.nav.community);
+        setText("nav-involved", d.nav.involved);
+        setText("nav-about", d.nav.about);
+        setText("header-donate-btn", d.nav.donate);
+
+        setText("mnav-events", d.nav.events);
+        setText("mnav-rent", d.nav.visitRent);
+        setText("mnav-community", d.nav.community);
+        setText("mnav-involved", d.nav.involved);
+        setText("mnav-about", d.nav.about);
+        setText("drawer-donate-btn", d.nav.donate);
+
+        setText("hero-title", d.hero.titleModern);
+        setText("hero-sub", d.hero.subModern);
+        const ctaEventsSpan = document.querySelector("#hero-cta-events span");
+        if (ctaEventsSpan) ctaEventsSpan.textContent = d.hero.ctaEvents;
+        setText("hero-cta-rent", d.hero.ctaRent);
+        setText("hero-location-cue", u.locationCue);
+        setText("hero-parking-cue", u.parkingCue);
+        setText("hero-plate-label", u.plateLabel);
+
+        setText("events-title", d.sections.eventsTitle);
+        setText("events-sub", d.sections.eventsSub);
+        setText("view-all-events-btn", d.sections.viewAllEvents);
+
+        setText("rent-title", d.sections.rentTitle);
+        setText("rent-sub", d.sections.rentSub);
+
+        setText("community-title", d.sections.communityTitle);
+        setText("community-sub", d.sections.communitySub);
+        setText("resources-heading", u.resourcesHeading);
+        setText("resources-verified-text", u.reviewedBadge);
+
+        setText("involved-title", d.sections.involvedTitle);
+        setText("involved-sub", d.sections.involvedSub);
+
+        setText("donate-title", d.sections.donateTitle);
+        setText("donate-sub", d.sections.donateSub);
+        setText("dual-compare-btn", d.involvedCards[2].cta);
+        setText("c3-pill", u.c3Pill);
+        setText("c3-title", u.c3Title);
+        setText("c3-desc", u.c3Desc);
+        setText("c3-cta", u.c3Cta);
+        setText("c4-pill", u.c4Pill);
+        setText("c4-title", u.c4Title);
+        setText("c4-desc", u.c4Desc);
+        setText("c4-cta", u.c4Cta);
+
+        setText("newsletter-title", d.sections.newsletterTitle);
+        setText("newsletter-sub", d.sections.newsletterSub);
+        const emailInput = document.getElementById("newsletter-email");
+        if (emailInput) emailInput.placeholder = d.sections.newsletterPlaceholder;
+        const langSelect = document.getElementById("newsletter-lang");
+        if (langSelect) langSelect.value = state.lang;
+        setText("newsletter-btn", d.sections.newsletterBtn);
+
+        setText("board-title", d.boardPreview.title);
+        setText("board-desc", d.boardPreview.desc);
+        setText("board-agm-btn", u.agmBtn);
+
+        setText("visit-title", d.sections.visitTitle);
+        setText("visit-sub", d.sections.visitSub);
+        setText("directions-btn", u.directionsBtn);
+        setText("visit-rent-btn", d.hero.ctaRent);
+
+        setText("footer-brand-name", `${d.brandName} · ${d.brandCity}`);
+        setText("footer-brand-sub", d.brandSub);
+        setText("footer-explore-heading", u.exploreHeading);
+        setText("footer-action-heading", u.actionHeading);
+        setText("fnav-events", d.nav.events);
+        setText("fnav-rent", d.nav.visitRent);
+        setText("fnav-community", d.nav.community);
+        setText("fnav-about", d.nav.about);
+        setText("fbtn-membership", d.involvedCards[0].title);
+        setText("fbtn-volunteer", d.involvedCards[1].title);
+        setText("fbtn-rental", d.sections.rentCta);
+        setText("fbtn-donate", u.donateFooter);
+        setText("footer-legal", d.footer.legal);
+        setText("footer-privacy", d.footer.privacy);
+        setText("footer-terms", d.footer.terms);
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.setAttribute("aria-pressed", btn.dataset.lang === state.lang ? "true" : "false");
+        });
+      }
+
+      function renderFilters() {
+        const d = t().filters;
+        const keys = ["all", "musicFilm", "community", "members"];
+        const root = document.getElementById("event-filters");
+        root.innerHTML = keys
+          .map(
+            (key) => `
+            <button type="button" class="filter-pill" data-filter="${key}" aria-pressed="${state.filter === key ? "true" : "false"}">
+              ${d[key]}
+            </button>`
+          )
+          .join("");
+        root.querySelectorAll(".filter-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.filter = btn.dataset.filter;
+            renderFilters();
+            renderEvents();
+          });
+        });
+      }
+
+      function renderEvents() {
+        const u = ui();
+        const events = window.UCC_DATA.events.filter((ev) => state.filter === "all" || ev.category === state.filter);
+        const root = document.getElementById("events-deck-root");
+        if (!events.length) {
+          root.innerHTML = "";
+          return;
+        }
+
+        const first = events[0];
+        const rest = events.slice(1);
+        const fData = first[state.lang] || first.en;
+
+        const promoMarkup = first.promoCode
+          ? `<div class="promo-strip">
+               <span class="promo-label">${u.promoPrefix}</span>
+               <button type="button" class="promo-code-btn" data-copy-code="${first.promoCode}">
+                 ${ICONS.copy}
+                 <span>${u.copyBtn}</span>
+               </button>
+             </div>`
+          : "";
+
+        const featuredHtml = `
+          <article class="events-featured" data-event-id="${first.id}" tabindex="0" role="button" aria-label="${fData.title}">
+            <div class="events-featured-media">
+              <img src="${first.img}" alt="${fData.title}" />
+            </div>
+            <div class="events-featured-body">
+              <div>
+                <span class="event-tag ${first.promoCode ? "event-tag-gold" : ""}">${fData.badge}</span>
+                <div class="event-date tabular">${fData.date}</div>
+                <h3>${fData.title}</h3>
+                <p class="event-summary">${fData.summary}</p>
+                <ul class="event-meta-list">
+                  <li>${ICONS.pin}<span>${fData.venue}</span></li>
+                  <li>${ICONS.globe}<span>${fData.audience}</span></li>
+                </ul>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                ${promoMarkup}
+                <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                  <button type="button" class="btn btn-primary btn-sm" data-open-event="${first.id}">
+                    <span>${fData.cta}</span>
+                    ${ICONS.arrow}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+
+        const cardsHtml = rest.length
+          ? `<div class="events-grid">
+              ${rest
+                .map((ev) => {
+                  const ed = ev[state.lang] || ev.en;
+                  return `
+                  <article class="event-card" data-event-id="${ev.id}" tabindex="0" role="button" aria-label="${ed.title}">
+                    <div class="event-card-media">
+                      <img src="${ev.img}" alt="${ed.title}" />
+                    </div>
+                    <div class="event-card-body">
+                      <div>
+                        <span class="event-tag">${ed.badge}</span>
+                        <div class="event-date tabular">${ed.date}</div>
+                        <h3>${ed.title}</h3>
+                        <ul class="event-meta-list">
+                          <li>${ICONS.pin}<span>${ed.venue}</span></li>
+                          <li>${ICONS.globe}<span>${ed.audience}</span></li>
+                        </ul>
+                      </div>
+                      <div class="event-card-foot">
+                        <span>${ed.cta}</span>
+                        ${ICONS.arrow}
+                      </div>
+                    </div>
+                  </article>`;
+                })
+                .join("")}
+            </div>`
+          : "";
+
+        root.innerHTML = featuredHtml + cardsHtml;
+
+        root.querySelectorAll("[data-copy-code]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const code = btn.dataset.copyCode;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(code).catch(() => {});
+            }
+            window.UCC_MODALS.toast(u.copiedToast);
+          });
+        });
+
+        root.querySelectorAll("[data-event-id]").forEach((card) => {
+          const open = () => window.UCC_MODALS.openEvent(card.dataset.eventId, state.lang);
+          card.addEventListener("click", open);
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              open();
+            }
+          });
+        });
+      }
+
+      function renderRooms() {
+        const rooms = ui().rooms;
+        const current = rooms[state.roomIndex] || rooms[0];
+        const stageImg = document.getElementById("venue-stage-img");
+        if (stageImg) {
+          stageImg.src = current.img;
+          stageImg.alt = current.alt;
+        }
+        setText("venue-stage-name", current.name);
+        setText("venue-stage-spec", current.spec);
+
+        const switcher = document.getElementById("room-switcher");
+        switcher.innerHTML = rooms
+          .map(
+            (r, idx) => `
+            <button type="button" class="room-btn" data-room-idx="${idx}" aria-pressed="${idx === state.roomIndex ? "true" : "false"}">
+              <img src="${r.img}" alt="${r.name}" />
+              <span>${r.name}</span>
+            </button>`
+          )
+          .join("");
+
+        switcher.querySelectorAll(".room-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.roomIndex = Number(btn.dataset.roomIdx);
+            renderRooms();
+          });
+        });
+      }
+
+      function renderRentals() {
+        const d = t();
+        const u = ui();
+        const tabs = ["events", "film", "nonprofit"];
+        const tabsRoot = document.getElementById("rental-tabs");
+
+        tabsRoot.innerHTML = tabs
+          .map((key) => {
+            const tab = d.rentalTabs[key];
+            const active = state.rentalTab === key;
+            return `
+              <button type="button" role="tab" class="rental-tab-btn" data-rental-tab="${key}" aria-selected="${active ? "true" : "false"}">
+                <span>${tab.label}</span>
+                ${ICONS.arrow}
+              </button>`;
+          })
+          .join("");
+
+        tabsRoot.querySelectorAll(".rental-tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.rentalTab = btn.dataset.rentalTab;
+            if (state.rentalTab === "film") state.roomIndex = 1;
+            else if (state.rentalTab === "events") state.roomIndex = 0;
+            else if (state.rentalTab === "nonprofit") state.roomIndex = 2;
+            renderRooms();
+            renderRentals();
+          });
+        });
+
+        const activeData = d.rentalTabs[state.rentalTab] || d.rentalTabs.events;
+        const pane = document.getElementById("rental-detail-pane");
+        pane.innerHTML = `
+          <div class="rental-price tabular">${activeData.price}</div>
+          <p class="rental-summary">${activeData.summary}</p>
+          <ul class="rental-bullets">
+            ${activeData.bullets.map((b) => `<li>${ICONS.check}<span>${b}</span></li>`).join("")}
+          </ul>
+          <div class="rental-cta-group">
+            <button type="button" class="btn btn-primary" id="open-rental-modal-btn" style="width:100%;">
+              <span>${d.sections.rentCta}</span>
+              ${ICONS.arrow}
+            </button>
+            <p class="rental-note">${ICONS.lock}<span>${u.confidentialNote}</span></p>
+          </div>
+        `;
+
+        const openBtn = document.getElementById("open-rental-modal-btn");
+        if (openBtn) {
+          openBtn.addEventListener("click", () => {
+            window.UCC_MODALS.openRental(state.rentalTab, state.lang);
+          });
+        }
+      }
+
+      function renderCommunity() {
+        const d = t();
+        const u = ui();
+        const resRoot = document.getElementById("residents-list");
+        resRoot.innerHTML = d.residents
+          .map(
+            (r) => `
+            <article class="resident-card">
+              <div class="resident-card-media">
+                <img src="${r.img}" alt="${r.name}" />
+              </div>
+              <div class="resident-card-body">
+                <div class="resident-role">${r.role}</div>
+                <h3>${r.name}</h3>
+                <p>${r.desc}</p>
+              </div>
+            </article>`
+          )
+          .join("");
+
+        const listRoot = document.getElementById("resources-list");
+        listRoot.innerHTML = d.resources
+          .map(
+            (item, idx) => `
+            <div class="resource-item">
+              <div class="resource-org">${item.org}</div>
+              <h4>${item.title}</h4>
+              <p>${item.desc}</p>
+              <button type="button" class="resource-link" data-resource-idx="${idx}">
+                <span>${u.resourceAction}</span>
+                ${ICONS.arrow}
+              </button>
+            </div>`
+          )
+          .join("");
+
+        listRoot.querySelectorAll("[data-resource-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const item = d.resources[Number(btn.dataset.resourceIdx)];
+            window.UCC_MODALS.toast(`${item.title} — ${item.org}`);
+          });
+        });
+      }
+
+      function renderInvolved() {
+        const d = t();
+        const root = document.getElementById("involved-cards-root");
+        const iconMap = {
+          membership: ICONS.users,
+          volunteer: ICONS.hands,
+          donate: ICONS.heart
+        };
+
+        root.innerHTML = d.involvedCards
+          .map(
+            (c) => `
+            <article class="action-card">
+              <div>
+                <div class="action-icon">${iconMap[c.id] || ICONS.users}</div>
+                <h3>${c.title}</h3>
+                <p>${c.desc}</p>
+              </div>
+              <div>
+                <button type="button" class="btn ${c.id === "donate" ? "btn-gold" : "btn-primary"} btn-sm" data-involved-action="${c.id}">
+                  <span>${c.cta}</span>
+                  ${ICONS.arrow}
+                </button>
+              </div>
+            </article>`
+          )
+          .join("");
+
+        root.querySelectorAll("[data-involved-action]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.involvedAction;
+            if (id === "membership") window.UCC_MODALS.openMembership();
+            else if (id === "volunteer") window.UCC_MODALS.openVolunteer();
+            else if (id === "donate") window.UCC_MODALS.openDonate();
+          });
+        });
+      }
+
+      function renderAll() {
+        renderStaticCopy();
+        renderFilters();
+        renderEvents();
+        renderRooms();
+        renderRentals();
+        renderCommunity();
+        renderInvolved();
+      }
+
+      function setLanguage(lang) {
+        if (!window.UCC_DATA.i18n[lang]) return;
+        state.lang = lang;
+        renderAll();
+      }
+
+      // Wire language buttons
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+      });
+
+      // Civic banner controls
+      document.getElementById("dismiss-banner-btn").addEventListener("click", () => {
+        document.getElementById("civic-banner").hidden = true;
+      });
+      document.getElementById("alert-action-btn").addEventListener("click", () => {
+        window.UCC_MODALS.toast(ui().petitionToast);
+      });
+
+      // Header, Drawer, Action Strip & Footer modals
+      document.getElementById("header-donate-btn").addEventListener("click", () => window.UCC_MODALS.openDonate());
+      document.getElementById("drawer-donate-btn").addEventListener("click", () => {
+        closeDrawer();
+        window.UCC_MODALS.openDonate();
+      });
+      document.getElementById("dual-compare-btn").addEventListener("click", () => window.UCC_MODALS.openDonate());
+      document.getElementById("c3-cta").addEventListener("click", () => window.UCC_MODALS.openDonate());
+      document.getElementById("c4-cta").addEventListener("click", () => window.UCC_MODALS.openDonate());
+      document.getElementById("view-all-events-btn").addEventListener("click", () => window.UCC_MODALS.toast(ui().archiveToast));
+      document.getElementById("board-agm-btn").addEventListener("click", () => window.UCC_MODALS.openEvent("annual-meeting-2027", state.lang));
+      document.getElementById("visit-rent-btn").addEventListener("click", () => window.UCC_MODALS.openRental(state.rentalTab, state.lang));
+      document.getElementById("fbtn-membership").addEventListener("click", () => window.UCC_MODALS.openMembership());
+      document.getElementById("fbtn-volunteer").addEventListener("click", () => window.UCC_MODALS.openVolunteer());
+      document.getElementById("fbtn-rental").addEventListener("click", () => window.UCC_MODALS.openRental(state.rentalTab, state.lang));
+      document.getElementById("fbtn-donate").addEventListener("click", () => window.UCC_MODALS.openDonate());
+      document.getElementById("footer-privacy").addEventListener("click", () => window.UCC_MODALS.toast(`${t().footer.privacy} · UCC Los Angeles`));
+      document.getElementById("footer-terms").addEventListener("click", () => window.UCC_MODALS.toast(`${t().footer.terms} · UCC Los Angeles`));
+
+      // Newsletter Form
+      document.getElementById("newsletter-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const emailEl = document.getElementById("newsletter-email");
+        const langEl = document.getElementById("newsletter-lang");
+        const statusEl = document.getElementById("newsletter-status");
+        const statusText = document.getElementById("newsletter-status-text");
+        const val = (emailEl.value || "").trim();
+        if (!val || !val.includes("@")) {
+          window.UCC_MODALS.toast(ui().invalidEmail);
+          emailEl.focus();
+          return;
+        }
+        const okMsg = t().sections.newsletterOk;
+        statusText.textContent = `${okMsg} (${langEl.options[langEl.selectedIndex].text})`;
+        statusEl.classList.add("show");
+        window.UCC_MODALS.toast(okMsg);
+        emailEl.value = "";
+      });
+
+      // Mobile Drawer
+      const drawer = document.getElementById("mobile-drawer");
+      const backdrop = document.getElementById("mobile-drawer-backdrop");
+      const openBtn = document.getElementById("mobile-menu-open");
+      const closeBtn = document.getElementById("mobile-menu-close");
+
+      function openDrawer() {
+        drawer.classList.add("open");
+        backdrop.classList.add("open");
+        drawer.setAttribute("aria-hidden", "false");
+        openBtn.setAttribute("aria-expanded", "true");
+        closeBtn.focus();
+      }
+      function closeDrawer() {
+        drawer.classList.remove("open");
+        backdrop.classList.remove("open");
+        drawer.setAttribute("aria-hidden", "true");
+        openBtn.setAttribute("aria-expanded", "false");
+      }
+
+      openBtn.addEventListener("click", openDrawer);
+      closeBtn.addEventListener("click", closeDrawer);
+      backdrop.addEventListener("click", closeDrawer);
+      drawer.querySelectorAll(".drawer-link").forEach((link) => link.addEventListener("click", closeDrawer));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && drawer.classList.contains("open")) closeDrawer();
+      });
+
+      // Restrained Scroll Parallax on Hero Layered Plate (disabled under prefers-reduced-motion)
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const heroPlate = document.getElementById("hero-parallax-plate");
+      const heroMain = document.getElementById("hero-parallax-main");
+      let ticking = false;
+
+      function updateParallax() {
+        ticking = false;
+        if (reduceMotion.matches || window.innerWidth < 760) {
+          if (heroPlate) heroPlate.style.transform = "";
+          if (heroMain) heroMain.style.transform = "";
+          return;
+        }
+        const y = Math.min(window.scrollY, 620);
+        if (heroPlate) heroPlate.style.transform = `translate3d(0, ${(-y * 0.055).toFixed(1)}px, 0)`;
+        if (heroMain) heroMain.style.transform = `translate3d(0, ${(y * 0.025).toFixed(1)}px, 0)`;
+      }
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateParallax);
+          }
+        },
+        { passive: true }
+      );
+      window.addEventListener("resize", updateParallax, { passive: true });
+
+      // 9. Presenter Shell Listener
+      window.addEventListener("message", (event) => {
+        const msg = event.data;
+        if (!msg || typeof msg !== "object") return;
+        if (msg.type === "setLang" && msg.lang) {
+          setLanguage(msg.lang);
+        } else if (msg.type === "openModal" && msg.modal) {
+          const m = String(msg.modal).toLowerCase();
+          if (m === "donate") window.UCC_MODALS.openDonate();
+          else if (m === "membership") window.UCC_MODALS.openMembership();
+          else if (m === "volunteer") window.UCC_MODALS.openVolunteer(msg.eventId);
+          else if (m === "rental" || m === "rent") window.UCC_MODALS.openRental(msg.rentalType || state.rentalTab, state.lang);
+          else if (m === "rental-film" || m === "film") window.UCC_MODALS.openRental("film", state.lang);
+          else if (m === "rental-nonprofit" || m === "nonprofit") window.UCC_MODALS.openRental("nonprofit", state.lang);
+          else if (m === "event") window.UCC_MODALS.openEvent(msg.eventId || "nsou-soraya-2027", state.lang);
+          else if (window.UCC_DATA.events.some((ev) => ev.id === msg.modal)) {
+            window.UCC_MODALS.openEvent(msg.modal, state.lang);
+          }
+        }
+      });
+
+      // Initial render
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
